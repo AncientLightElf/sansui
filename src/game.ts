@@ -206,10 +206,17 @@ export class Game {
       const o = this.offer;
       this.audio.tick();
       if (o.kind === 'lift-panggil') { o.car.call(o.stop); this.hud.announce('Lift datang', `Tunggu di tepi poros ${STOPS[o.stop].name}.`); return; }
+      if (o.kind === 'portal') { this.act('map'); return; }
       this.state = 'jeda';
       this.halt();
-      if (o.kind === 'lift-naik') this.menus.lift(o.car); else this.menus.message(o.title, o.text);
+      if (o.kind === 'lift-naik') this.menus.lift(o.car);
+      else if (o.kind === 'papan') this.menus.message('Papan petualang', this.board());
+      else if (o.kind === 'lihat') this.menus.message(o.title, o.text);
     }
+  }
+  private board() {
+    const left = this.places.filter((p) => !this.known.has(p.id)).map((p) => p.name), n = this.places.length;
+    return [`Kamu sudah menemukan ${n - left.length} dari ${n} tempat.`, left.length ? `Belum dikunjungi: ${left.join(', ')}.` : 'Semua tempat di Kerajaan Elf sudah kamu temukan.', 'Tempat yang sudah ditemukan bisa dituju lewat portal di seberang plaza.'];
   }
   private ride(c: Lift, i: number) { this.resume(); c.goal = i; }
 

@@ -32,6 +32,8 @@ export function buildPlaces(w: WorldData): Place[] {
   for (const l of layout.levels) out.push({ id: l.id, name: l.name, hint: LEVEL_HINT[l.id], x: 0, y: 0, z: l.z, r: 340, floor: l.id, arrive: { x: 20, y: 0, z: l.z, yaw: 0 }, icon: 'tingkat' });
   const { shaft: [sx, sy], hall: [hx, hy], floorZ } = layout.darkElf, dl = Math.hypot(sx - hx, sy - hy), ux = (sx - hx) / dl, uy = (sy - hy) / dl;
   out.push({ id: 'aula-akar', name: 'Aula Bawah Akar', hint: 'Ruang Dark Elf 70 meter di bawah lantai hutan', x: hx, y: hy, z: floorZ, r: 46, floor: 'bawah', arrive: { x: hx + ux * 36, y: hy + uy * 36, z: floorZ, yaw: Math.atan2(-uy, -ux) }, icon: 'gelap' });
+  const { guild: [gx, gy], guildYaw, guildDepth } = layout.gate, ga = (guildYaw * Math.PI) / 180, gc = Math.cos(ga), gs = Math.sin(ga);
+  out.push({ id: 'guild', name: 'Guild Petualang', hint: 'Cabang Pintu Hutan, tempat para penjelajah berkumpul', x: gx - (gc * guildDepth) / 2, y: gy - (gs * guildDepth) / 2, z: j.areaZ.gerbang, r: 11, floor: 'permukaan', arrive: { x: gx + gc * 6, y: gy + gs * 6, z: j.areaZ.gerbang, yaw: ga + Math.PI }, icon: 'pos' });
   for (const o of j.outposts) out.push({ id: o.id, name: o.name, hint: o.id === 'mata-air' ? 'Hulu sungai di dataran timur laut' : 'Menara jaga di jalur lingkar', x: o.x, y: o.y, z: o.z, r: 22, floor: 'permukaan', arrive: approach(o.x, o.y, 14), icon: 'pos' });
   return out;
 }
@@ -55,6 +57,7 @@ export function placeAt(places: Place[], p: Vector3): Place | null {
 
 export const OBJECTIVES: { place: string; text: string }[] = [
   { place: 'gerbang', text: 'Masuk lewat Pintu Hutan' },
+  { place: 'guild', text: 'Singgah ke cabang Guild Petualang' },
   { place: 'pasar', text: 'Ikuti jalur tanah ke Pasar Akar' },
   { place: 'batang', text: 'Masuk ke Batang Yggdrasil' },
   { place: 'aula-410', text: 'Naik ke Aula Kelahiran di tengah batang' },

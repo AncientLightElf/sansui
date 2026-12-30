@@ -7,22 +7,6 @@ TAU = 2 * math.pi; AR = {a['id']: a for a in L['areas']}; PT = {p['id']: p for p
 def shift(m, k, d):
     for p in m.parts[k:]: p[0].__iadd__(A(*d))
 def out(name, m, c, ao=1.2, f=None): export(name, [to_object(f'{name}_LOD0', m, ao, .8)] + ([to_object(f'{name}_LOD1', f)] if f else []) + [to_object(f'{name}_COL', c, col=True)])
-def gate():
-    a = AR['gerbang']; z = W['areaZ']['gerbang']; m, c = Mesh(), Mesh(); g = lambda w, h, n=15: gothic(w, h, n)
-    for me in (m, c): me.at(a['x'], a['y'], z)
-    # lengkung ganda kayu hidup, menghadap selatan (sumbu x)
-    for w, h, r, y in ((7.6, 8.2, .3, 0), (6.5, 7.1, .2, .22), (6.5, 7.1, .2, -.22), (8.8, 9.6, .17, 0)):
-        q = g(w, h); m.tube([[p[0], y + .1 * math.sin(i * .9), p[1] - .3] for i, p in enumerate(q)], r, 'M_Wood', 9, tint=LIV, bump=.06)
-    for sg in (-1, 1):
-        for k in range(4):                           # jalinan antara dua lengkung
-            t = np.linspace(0, 1, 9); m.tube([[sg * (3.35 - .9 * (k + u) / 4 * 1.2 + .42 * math.sin(u * math.pi) * (1 if k % 2 else -1)), .1 * math.cos(u * 6), 3.9 + (k + u) * .98] for u in t], .075, 'M_Wood', 6, tint=LIV)
-        x = sg * 4.75; m.lathe([(.75, -.4), (.72, .5), (.55, .75), (.5, 3.4), (.62, 3.7), (.5, 4.0), (.42, 5.2), (.6, 5.4), (.5, 5.7), (.12, 7.4), (0, 7.9)], 'M_Wood', 12, tint=LIV, wob=.03); shift(m, -1, (0, 0, 0)); m.parts[-1][0].__iadd__(A(x, 0, 0)); c.tube([[x, 0, -.4], [x, 0, 6]], .75, 'x', 8)
-        for zz in (.72, 3.68, 5.4): m.tube([[x + (.68 if zz < 5 else .6) * math.cos(b), (.68 if zz < 5 else .6) * math.sin(b), zz] for b in np.linspace(0, TAU, 17)], .06, 'M_Gold', 5, caps=False)
-        for k in range(5): b = TAU * k / 5; m.tube(spline([[x + 1.7 * math.cos(b), 1.7 * math.sin(b), -.3], [x + .9 * math.cos(b), .9 * math.sin(b), .3], [x + .6 * math.cos(b + .5), .6 * math.sin(b + .5), 1.8], [x + .52 * math.cos(b + 1.2), .52 * math.sin(b + 1.2), 3.5]], 9), np.linspace(.26, .08, 9), 'M_Bark', 7, bump=.15, uvs=1.2)
-        for yy in (-1, 1): lantern(m, x - sg * .0, yy * .95, 2.5, 1.5); m.beam([x, yy * .4, 3.1], [x, yy * 1.05, 3.1], .07)
-        xb = sg * 7.6; m.tube([[xb, 0, -.4], [xb + .05, 0, 2.5], [xb, 0, 5.4]], [.16, .13, .1], 'M_Wood', 8, tint=LIV); m.beam([xb - .9, 0, 5.1], [xb + .9, 0, 5.1], .1, mat='M_Gold'); [m.add(*banner(xb, yy * .08, 5.05, -math.pi / 2 if yy < 0 else math.pi / 2, 1.5, 3.9)) for yy in (-1, 1)]; m.lathe([(.0, 5.4), (.16, 5.5), (.05, 5.75), (0, 6.2)], 'M_Gold', 8); m.parts[-1][0].__iadd__(A(xb, 0, 0))
-    k = len(m.parts); m.lathe([(0, -.55), (.3, 0), (0, .55)], 'M_Pod', 6); shift(m, k, (0, 0, 8.35)); m.tube([[.55 * math.cos(b) * .8, 0, 8.35 + .85 * math.sin(b)] for b in np.linspace(0, TAU, 21)], .07, 'M_Gold', 6)
-    out('gerbang', m, c)
 def portal():
     a = AR['portal']; z = W['areaZ']['portal']; m, c = Mesh(), Mesh(); yaw = math.atan2(-a['y'], -a['x']); r = np.random.default_rng(5)      # menghadap batang
     for me in (m, c): me.at(a['x'], a['y'], z, yaw)

@@ -94,7 +94,7 @@ for a in L['areas']:
     if a['id'] == 'air-terjun': continue
     z = fix.get(a['id'], float(height(a['x'], a['y'], Zs))); flat[a['id']] = z
     if a['id'] == 'batang': continue
-    dd = np.hypot(X - a['x'], Y - a['y']); q = sm(dd, a['r'], a['r'] + 30) if a['id'] != 'paviliun' else sm(dd, 9, 20)
+    dd = np.hypot(X - a['x'], Y - a['y']); q = sm(dd, a.get('clear', a['r']), a.get('clear', a['r']) + 30) if a['id'] != 'paviliun' else sm(dd, 9, 20)
     Z = z * (1 - q) + Z * q
 q = sm(R, 172, 235); Z = 100 * (1 - q) + Z * q
 
@@ -136,7 +136,7 @@ def root_line(a, k):
 
 nobridge = allp[:, :2]
 tpa = cKDTree(nobridge); Zg = gaussian_filter(Z, 2)
-area_xyr = [(a['x'], a['y'], a['r']) for a in L['areas'] if a['id'] not in ('batang', 'air-terjun')]
+area_xyr = [(a['x'], a['y'], a.get('clear', a['r'])) for a in L['areas'] if a['id'] not in ('batang', 'air-terjun')]
 roots = []
 def finish_root(xy, st, rad, lift0, arch=None):
     g = height(xy[:, 0], xy[:, 1], Zg); dr, ir = tree.query(xy); g = np.where(dr < riv[ir, 3], riv[ir, 2], g)
@@ -417,6 +417,14 @@ ring('pasar', mk, 8.6, 8, ['planter_a', 'bench'], 63, need=2.4)
 ring('pasar', mk, 31.5, 26, ['planter_b', 'lantern_post', 'planter_a'], 64, need=3.4, off=.3)
 pt = next(a for a in L['areas'] if a['id'] == 'portal'); ring('portal', pt, 17, 14, ['planter_b', 'bench', 'lantern_post'], 65)
 
+# plaza gerbang: taman bundar, bangku, lentera, barisan lentera di jalan masuk, dan lampu dalam guild
+GT = L['gate']; g0 = A['gerbang'] if isinstance(globals().get('A'), dict) else next(a for a in L['areas'] if a['id'] == 'gerbang')
+for m_, x, y, yw in [('planter_a', -10.5, 5.2, 0), ('planter_a', 6.4, 5.4, 1), ('planter_a', -10.5, -17.5, 2), ('planter_b', -13.6, -14.6, 0), ('planter_b', 17.5, 5.2, 0), ('planter_a', 23, -3.8, 0), ('bench', -6.8, -16.4, 1.1), ('bench', 11.5, 4.6, -1.57), ('bench', -14.8, 3.6, -.9), ('lantern_post', 5.0, -17.0, 0), ('lantern_post', -4.6, -18.6, 0), ('lantern_post', -13, .8, 0), ('lantern_post', 12.4, -3.4, 0), ('lantern_post', 21, 3.4, 0)] + [('lantern_post', sd * 3.9 + 1.4, -d, 0) for d in (27, 36, 45, 54) for sd in (-1, 1)]:
+    x, y = g0['x'] + x, g0['y'] + y
+    if path_gap(x, y) > .7: put('gerbang', m_, x, y, gz(x, y), yw)
+gya = math.radians(GT['guildYaw']); gl = lambda u, v: (GT['guild'][0] + u * math.cos(gya) - v * math.sin(gya), GT['guild'][1] + u * math.sin(gya) + v * math.cos(gya))
+for u, v, yw in [(-3.85, 6.18, -math.pi / 2), (-3.85, -6.18, math.pi / 2), (-7.1, 6.18, -math.pi / 2), (-7.6, -6.18, math.pi / 2)]: put('gerbang', 'lantern_wall', *gl(u, v), fix['gerbang'] + 3.1 if 'gerbang' in fix else gz(g0['x'], g0['y']) + 3.1, gya + yw)
+
 # ------------------------------------------------------------------ vegetasi
 tpr = cKDTree(rp[:, :2])
 def clear_mask(xy, extra=0.):
@@ -456,7 +464,10 @@ def pack(a, seed):
 M = 1600; mx = (np.arange(M) + .5) * (2 * H / M) - H; MX, MY = np.meshgrid(mx, mx); mp = np.c_[MX.ravel(), MY.ravel()]
 dp, ip = tpa.query(mp); isb = allp[ip, 4] > 0; pd_ = dp - allp[ip, 3] / 2
 pathw = (1 - sm(pd_, -.5, 1.3)) * ~isb
-for axx, ayy, arr in area_xyr[:4]: pathw = np.maximum(pathw, .94 * (1 - sm(np.hypot(mp[:, 0] - axx, mp[:, 1] - ayy), arr * .7, arr * .86)))
+for q_, (axx, ayy, arr) in enumerate(area_xyr[:4]):
+    if axx == 0 and ayy == -700: arr = 26                     # lapangan gerbang: tanah hanya di sekitar plaza
+    pathw = np.maximum(pathw, .94 * (1 - sm(np.hypot(mp[:, 0] - axx, mp[:, 1] - ayy), arr * .7, arr * .86)))
+gc = gl(-GT['guildDepth'] / 2, 0); pathw = np.maximum(pathw, .94 * (1 - sm(np.hypot(mp[:, 0] - gc[0], mp[:, 1] - gc[1]), 9.5, 12)))
 pathw = np.maximum(pathw, .75 * (1 - sm(np.hypot(mp[:, 0], mp[:, 1]), 112, 150)))
 dr, ir = tree.query(mp); wet = 1 - sm(dr - riv[ir, 3], -1, 7)
 rocky = sm(map_coordinates(slope, [(mp[:, 1] + H) / G, (mp[:, 0] + H) / G], order=1), .55, 1.1)

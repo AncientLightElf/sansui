@@ -29,7 +29,7 @@
   ],
   "housesPerBranch": 5,
   "areas": [
-    { "id": "gerbang", "name": "Pintu Hutan", "x": 0, "y": -700, "r": 24, "hint": "Gerbang tersamar menuju pasar akar" },
+    { "id": "gerbang", "name": "Pintu Hutan", "x": 0, "y": -700, "r": 24, "clear": 39, "hint": "Gerbang istana menuju pasar akar" },
     { "id": "arena", "name": "Arena Hutan", "x": -470, "y": -250, "r": 44, "hint": "Lapangan latihan di bawah lengkung akar" },
     { "id": "pasar", "name": "Pasar Akar", "x": -190, "y": -130, "r": 36, "hint": "Kios kayu di sela akar besar" },
     { "id": "batang", "name": "Batang Yggdrasil", "x": 0, "y": 0, "r": 118, "hint": "Dua jalur spiral dan lift akar menuju dahan" },
@@ -38,6 +38,7 @@
     { "id": "paviliun", "name": "Paviliun Sungai", "x": 380, "y": 100, "r": 18, "hint": "Tempat melihat air dan akses jembatan" },
     { "id": "air-terjun", "name": "Air Terjun", "x": 540, "y": 440, "r": 60, "hint": "Mata air timur laut jatuh ke kolam" }
   ],
+  "gate": { "portal": [-17.6, -706], "portalYaw": -32, "guild": [13.6, -712.6], "guildYaw": 150, "guildDepth": 11 },
   "darkElf": { "shaft": [-160, 120], "shaftR": 9, "hall": [-262, 196], "hallR": 44, "floorZ": 30, "ceilZ": 54 },
   "river": {
     "nodes": [

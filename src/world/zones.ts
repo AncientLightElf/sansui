@@ -32,7 +32,8 @@ export class Zones {
       if (/^jembatan-gantung/.test(id)) return { load: 330 * k, near: 1e6 };
       if (id === 'dark-elf') return { load: 160, near: 1e6 };
       if (id === 'tebing') return { load: 900, near: 1e6, keep: true };
-      if (/^(gerbang|portal|paviliun|jembatan-selatan)$/.test(id)) return { load: 420 * k, near: 1e6, shadow: true };
+      if (id === 'gerbang') return { load: 520 * k, near: 95 * k, shadow: true };
+      if (/^(guild|portal|paviliun|jembatan-selatan)$/.test(id)) return { load: 420 * k, near: 1e6, shadow: true };
       return null;
     };
     for (const [id, e] of Object.entries(assets.manifest)) {
