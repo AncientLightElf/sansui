@@ -4,7 +4,41 @@ Petualangan 3D di web (Three.js, TypeScript, Vite) untuk desktop dan HP. Wilayah
 
 Status: **prototipe internal**, bukan rilis. Lihat [docs/STATUS.md](docs/STATUS.md).
 
-![Gerbang Pintu Hutan](docs/img/02-gerbang.webp)
+![Gerbang istana Pintu Hutan](docs/img/02-gerbang.webp)
+
+## Galeri
+
+Semua gambar diambil langsung dari permainan.
+
+### Pintu Hutan
+
+| Cabang Guild Petualang | Portal perjalanan |
+| --- | --- |
+| ![Guild Petualang di sisi plaza](docs/img/10-guild.webp) | ![Portal di plaza gerbang](docs/img/11-portal.webp) |
+| **Dalam guild** | **Papan petualang** |
+| ![Ruang dalam guild](docs/img/12-guild-dalam.webp) | ![Papan berisi kemajuan penjelajahan](docs/img/24-papan-guild.webp) |
+
+### Kerajaan Elf
+
+| Yggdrasil dari 4 km | Pasar Akar |
+| --- | --- |
+| ![Yggdrasil dari kejauhan](docs/img/01-luar-4km.webp) | ![Pasar Akar](docs/img/04-pasar.webp) |
+| **Dasar batang** | **Aula Kelahiran, +410 m** |
+| ![Bagian dalam batang](docs/img/05-batang.webp) | ![Aula Kelahiran](docs/img/08-aula-kelahiran.webp) |
+| **Dahan Mahkota, +1.040 m** | **Air Terjun** |
+| ![Dahan Mahkota](docs/img/09-dahan-mahkota.webp) | ![Air Terjun](docs/img/06-air-terjun.webp) |
+| **Aula Dark Elf** | **Arena Hutan** |
+| ![Aula Dark Elf](docs/img/07-dark-elf.webp) | ![Arena Hutan](docs/img/03-arena.webp) |
+
+### Antarmuka
+
+| Menu judul | Peta dunia |
+| --- | --- |
+| ![Menu judul](docs/img/20-judul.webp) | ![Peta dunia](docs/img/23-peta-dunia.webp) |
+| **Desktop** | **HP** |
+| ![HUD desktop](docs/img/21-main-desktop.webp) | ![HUD HP](docs/img/22-main-hp.webp) |
+
+Karakter pada gambar: model 2B oleh Rohan Karim, CC BY 4.0. Rincian di [docs/ASSETS.md](docs/ASSETS.md).
 
 ## Menjalankan
 

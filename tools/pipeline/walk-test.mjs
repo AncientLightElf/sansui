@@ -1,6 +1,6 @@
 // Uji jalan otomatis di peramban: node walk-test.mjs [grup,...]  (BASE=http://localhost:5199/  CHROME=/path)
 import { chromium } from 'playwright-core';
-const base = process.env.BASE ?? 'http://localhost:5199/', groups = (process.argv[2] ?? 'jalur,spiral,dahan,gelap,lift,khusus').split(',');
+const base = process.env.BASE ?? 'http://localhost:5199/', groups = (process.argv[2] ?? 'jalur,spiral,dahan,gelap,lift,khusus,gerbang').split(',');
 const b = await chromium.launch({ executablePath: process.env.CHROME ?? '/opt/pw-browsers/chromium', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 let bad = 0;
 async function run(group) {
@@ -32,6 +32,21 @@ async function run(group) {
       await put(470, -560 + 14, 74); let e = await go([462, -430, undefined], { r: 3 }); log.push([!e || P.swimming, 'berenang di sungai', `renang=${P.swimming} ${e ?? ''}`]);
       await put(690, -300, g.world.data.groundSafe(690, -300) + 1); for (let i = 0; i < 700; i++) { g.camera.yaw = 0; held.add('up'); held.add('run'); await tick(); } log.push([Math.abs(P.pos.x) <= 793.01, 'batas wilayah', `x ${P.pos.x.toFixed(1)}`]); held.clear();
       await put(0, -690, 70); await wait(1); const y0 = P.pos.y; let top = y0; g.input.press('jump'); for (let i = 0; i < 40; i++) { await tick(); top = Math.max(top, P.pos.y); } log.push([top - y0 > 0.8 && P.grounded, 'lompat', `tinggi ${(top - y0).toFixed(2)} m`]);
+    }
+    if (group === 'gerbang') {
+      const z = W.areaZ.gerbang, G = (u, v) => { const a = (150 * Math.PI) / 180; return [13.6 + u * Math.cos(a) - v * Math.sin(a), -712.6 + u * Math.sin(a) + v * Math.cos(a), z]; };
+      const press = async (label) => { held.clear(); await wait(0.6); const got = g.offer?.label ?? 'tidak ada'; if (got === label) g.act('interact'); await nap(30); const r = { got, state: g.state, title: document.querySelector('.panel h2')?.textContent, map: !g.map.root.hidden }; if (g.state === 'peta') g.act('map'); else if (g.state === 'jeda') g.act('pause'); await nap(30); r.back = g.state; return r; };
+      await walk('spawn lewat lorong gerbang', [[0, -735, z], [0, -712, z], [-1.8, -692, z], [-2.4, -680, z], [-6, -668, z]]);
+      await walk('dari utara kembali ke plaza', [[-6, -668, z], [-2.4, -680, z], [-1.8, -692, z], [0, -706, z]]);
+      await walk('plaza ke portal', [[0, -706, z], [-9, -710, z], [-14.2, -708.1, z]], { r: 1 });
+      let r = await press('Masuki portal'); log.push([r.map && r.state === 'peta' && r.back === 'main', 'portal membuka peta', JSON.stringify(r)]);
+      await walk('plaza ke papan luar', [[0, -706, z], G(6, 5.2), G(4.6, 5.2)], { r: 0.8, run: false });
+      r = await press('Baca papan petualang'); log.push([r.title === 'Papan petualang' && r.back === 'main', 'papan luar terbaca', JSON.stringify(r)]);
+      await walk('masuk guild ke meja', [[0, -706, z], G(5, 0), G(0, 0), G(-6.6, 0)], { r: 0.7, run: false });
+      r = await press('Dekati meja guild'); log.push([r.title === 'Meja pendaftaran' && r.back === 'main', 'meja guild', JSON.stringify(r)]);
+      await walk('meja ke papan dalam', [G(-6.6, 0), G(-5.6, -4.6)], { r: 0.7, run: false });
+      r = await press('Baca papan petualang'); log.push([r.title === 'Papan petualang' && r.back === 'main', 'papan dalam terbaca', JSON.stringify(r)]);
+      await walk('keluar guild', [G(-5.6, -4.6), G(-3.5, 0), G(0, 0), G(5, 0), [0, -706, z]], { r: 0.8, run: false });
     }
     return { log, sim: n / 30 };
   }, group);

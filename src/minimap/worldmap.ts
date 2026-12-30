@@ -103,6 +103,7 @@ export class WorldMap {
     g.font = `400 ${17 * k}px Marcellus, serif`;
     g.textAlign = 'center';
     g.lineJoin = 'round';
+    const boxes: [number, number, number][] = [];
     for (const p of this.places) {
       if (p.floor !== this.floor || p.icon === 'tingkat') continue;
       const x = X(p.x), y = Y(p.y), known = this.known.has(p.id);
@@ -111,8 +112,12 @@ export class WorldMap {
         g.lineWidth = 4.5 * k;
         g.strokeStyle = 'rgba(8,22,16,.88)';
         g.fillStyle = known ? INK.cream : 'rgba(239,230,205,.74)';
-        g.strokeText(p.name, x, y + 27 * k);
-        g.fillText(p.name, x, y + 27 * k);
+        const w = g.measureText(p.name).width / 2 + 5 * k;
+        const ly = [27, -17, 46].map((d) => y + d * k).find((v) => boxes.every(([bx, by, bw]) => Math.abs(by - v) > 18 * k || Math.abs(bx - x) > bw + w));
+        if (ly === undefined) continue;
+        boxes.push([x, ly, w]);
+        g.strokeText(p.name, x, ly);
+        g.fillText(p.name, x, ly);
       }
     }
     if (this.pos.floor === this.floor) drawArrow(g, X(this.pos.x), Y(this.pos.y), this.pos.yaw, 12 * k);

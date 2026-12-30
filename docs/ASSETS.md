@@ -56,17 +56,18 @@ Segitiga per LOD, ukuran berkas, dan jumlah penempatan.
 | batang_luar_4 | 65340 | 5940 | 936 | 570 | 1 |
 | batang_luar_5 | 24656 | 656 | 816 | 221 | 1 |
 | batang_luar_6 | 43200 | 4224 | 576 | 315 | 1 |
-| bench | 148 | 148 | 28 | 9 | 61 |
+| bench | 148 | 148 | 28 | 9 | 64 |
 | broad | 64 | 20 |  | 6 | 1 |
 | bush | 52 | 18 |  | 7 | 1 |
 | dahan_jauh | 3094 |  |  | 35 | 1 |
 | dark-elf | 40516 |  | 2284 | 464 | 1 |
-| fence | 224 | 82 |  | 13 | 279 |
+| fence | 224 | 82 |  | 13 | 274 |
 | fern | 90 | 20 |  | 7 | 1 |
 | flower_violet | 48 | 36 |  | 7 | 1 |
 | flower_white | 48 | 36 |  | 7 | 1 |
-| gerbang | 7440 |  | 64 | 99 | 1 |
+| gerbang | 125768 | 42898 | 944 | 2025 | 1 |
 | grass | 6 | 4 |  | 5 | 1 |
+| guild | 18982 |  | 494 | 281 | 1 |
 | house_a | 4854 | 1124 | 232 | 117 | 51 |
 | house_b | 8210 | 1588 | 336 | 158 | 32 |
 | house_c | 6732 | 1048 | 232 | 146 | 37 |
@@ -79,12 +80,12 @@ Segitiga per LOD, ukuran berkas, dan jumlah penempatan.
 | jembatan-selatan | 10836 |  | 328 | 161 | 1 |
 | lantern_dark | 324 | 54 |  | 15 | 15 |
 | lantern_hook | 432 | 80 |  | 17 | 116 |
-| lantern_post | 560 | 60 |  | 20 | 339 |
-| lantern_wall | 324 | 54 |  | 15 | 280 |
+| lantern_post | 560 | 60 |  | 20 | 352 |
+| lantern_wall | 324 | 54 |  | 15 | 284 |
 | lift | 4876 | 44 |  | 70 | 1 |
 | paviliun | 21800 |  | 768 | 306 | 1 |
-| planter_a | 1348 | 246 | 40 | 40 | 75 |
-| planter_b | 884 | 200 | 40 | 28 | 68 |
+| planter_a | 1348 | 246 | 40 | 40 | 79 |
+| planter_b | 884 | 200 | 40 | 28 | 70 |
 | portal | 15504 |  | 760 | 215 | 1 |
 | puff | 2196 | 434 |  | 52 | 1 |
 | rail | 546 | 140 |  | 17 | 11350 |
@@ -102,32 +103,32 @@ Segitiga per LOD, ukuran berkas, dan jumlah penempatan.
 | target | 452 | 452 | 80 | 14 | 3 |
 | tebing | 4386 |  | 640 | 47 | 1 |
 | tingkat-aula-410 | 28701 | 848 | 980 | 314 | 1 |
+| tingkat-dahan-1040 | 5728 | 304 | 336 | 76 | 1 |
 | tingkat-dahan-1040-b0 | 3544 | 742 | 536 | 56 | 1 |
 | tingkat-dahan-1040-b1 | 3516 | 742 | 536 | 56 | 1 |
 | tingkat-dahan-1040-b2 | 3668 | 776 | 568 | 58 | 1 |
 | tingkat-dahan-1040-b3 | 3336 | 704 | 528 | 54 | 1 |
-| tingkat-dahan-1040 | 5728 | 304 | 336 | 76 | 1 |
+| tingkat-dahan-280 | 6136 | 320 | 352 | 81 | 1 |
 | tingkat-dahan-280-b0 | 5080 | 1040 | 744 | 76 | 1 |
 | tingkat-dahan-280-b1 | 5008 | 1032 | 736 | 75 | 1 |
 | tingkat-dahan-280-b2 | 5008 | 1032 | 736 | 76 | 1 |
 | tingkat-dahan-280-b3 | 4956 | 1024 | 728 | 75 | 1 |
 | tingkat-dahan-280-b4 | 5684 | 1160 | 816 | 83 | 1 |
 | tingkat-dahan-280-b5 | 4956 | 1024 | 728 | 75 | 1 |
-| tingkat-dahan-280 | 6136 | 320 | 352 | 81 | 1 |
+| tingkat-dahan-530 | 6136 | 320 | 352 | 81 | 1 |
 | tingkat-dahan-530-b0 | 5360 | 1096 | 776 | 79 | 1 |
 | tingkat-dahan-530-b1 | 4640 | 968 | 688 | 71 | 1 |
 | tingkat-dahan-530-b2 | 5088 | 1058 | 760 | 76 | 1 |
 | tingkat-dahan-530-b3 | 4432 | 912 | 664 | 68 | 1 |
 | tingkat-dahan-530-b4 | 4640 | 968 | 688 | 71 | 1 |
 | tingkat-dahan-530-b5 | 4712 | 968 | 696 | 71 | 1 |
-| tingkat-dahan-530 | 6136 | 320 | 352 | 81 | 1 |
+| tingkat-dahan-800 | 6136 | 320 | 352 | 81 | 1 |
 | tingkat-dahan-800-b0 | 4640 | 968 | 688 | 70 | 1 |
 | tingkat-dahan-800-b1 | 4712 | 968 | 696 | 72 | 1 |
 | tingkat-dahan-800-b2 | 4712 | 968 | 696 | 71 | 1 |
 | tingkat-dahan-800-b3 | 4308 | 896 | 648 | 66 | 1 |
 | tingkat-dahan-800-b4 | 4684 | 968 | 696 | 71 | 1 |
 | tingkat-dahan-800-b5 | 4036 | 840 | 616 | 62 | 1 |
-| tingkat-dahan-800 | 6136 | 320 | 352 | 81 | 1 |
 | tree_0 | 2430 | 520 |  | 59 | 1 |
 | tree_1 | 2751 | 574 |  | 64 | 1 |
 | tree_2 | 1985 | 414 |  | 48 | 1 |

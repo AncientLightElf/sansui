@@ -209,6 +209,7 @@ export class Game {
       if (o.kind === 'portal') { this.act('map'); return; }
       this.state = 'jeda';
       this.halt();
+      if (o.kind === 'papan') this.reveal(this.places.find((p) => p.id === 'guild')!);
       if (o.kind === 'lift-naik') this.menus.lift(o.car);
       else if (o.kind === 'papan') this.menus.message('Papan petualang', this.board());
       else if (o.kind === 'lihat') this.menus.message(o.title, o.text);
@@ -230,7 +231,9 @@ export class Game {
   }
   private discover() {
     this.here = placeAt(this.places, this.player.pos);
-    const p = this.here;
+    this.reveal(this.here);
+  }
+  private reveal(p: Place | null) {
     if (p && !this.known.has(p.id)) {
       this.known.add(p.id);
       progress.discovered = [...this.known];

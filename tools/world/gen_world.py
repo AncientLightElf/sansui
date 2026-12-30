@@ -419,7 +419,7 @@ pt = next(a for a in L['areas'] if a['id'] == 'portal'); ring('portal', pt, 17, 
 
 # plaza gerbang: taman bundar, bangku, lentera, barisan lentera di jalan masuk, dan lampu dalam guild
 GT = L['gate']; g0 = A['gerbang'] if isinstance(globals().get('A'), dict) else next(a for a in L['areas'] if a['id'] == 'gerbang')
-for m_, x, y, yw in [('planter_a', -10.5, 5.2, 0), ('planter_a', 6.4, 5.4, 1), ('planter_a', -10.5, -17.5, 2), ('planter_b', -13.6, -14.6, 0), ('planter_b', 17.5, 5.2, 0), ('planter_a', 23, -3.8, 0), ('bench', -6.8, -16.4, 1.1), ('bench', 11.5, 4.6, -1.57), ('bench', -14.8, 3.6, -.9), ('lantern_post', 5.0, -17.0, 0), ('lantern_post', -4.6, -18.6, 0), ('lantern_post', -13, .8, 0), ('lantern_post', 12.4, -3.4, 0), ('lantern_post', 21, 3.4, 0)] + [('lantern_post', sd * 3.9 + 1.4, -d, 0) for d in (27, 36, 45, 54) for sd in (-1, 1)]:
+for m_, x, y, yw in [('planter_a', -10.5, 5.2, 0), ('planter_a', 6.4, 5.4, 1), ('planter_a', -20.5, -17.5, 2), ('planter_b', -25.5, -12.5, 0), ('planter_b', 17.5, 5.2, 0), ('planter_a', 23, -3.8, 0), ('bench', -6.8, -16.4, 1.1), ('bench', 11.5, 4.6, -1.57), ('bench', -14.8, 3.6, -.9), ('lantern_post', 5.0, -17.0, 0), ('lantern_post', -4.6, -18.6, 0), ('lantern_post', -13, .8, 0), ('lantern_post', 12.4, -3.4, 0), ('lantern_post', 21, 3.4, 0)] + [('lantern_post', sd * 3.9 + 1.4, -d, 0) for d in (27, 36, 45, 54) for sd in (-1, 1)]:
     x, y = g0['x'] + x, g0['y'] + y
     if path_gap(x, y) > .7: put('gerbang', m_, x, y, gz(x, y), yw)
 gya = math.radians(GT['guildYaw']); gl = lambda u, v: (GT['guild'][0] + u * math.cos(gya) - v * math.sin(gya), GT['guild'][1] + u * math.sin(gya) + v * math.cos(gya))
@@ -449,6 +449,7 @@ sml = sml[clear_mask(sml, .7) & (slope_at(sml) < 1.0)]; sml = sml[tb.query(sml)[
 con = height(sml[:, 0], sml[:, 1]); pc = np.clip((con - 118) / 45, .04, .45)
 u = r.random(len(sml)); typ = np.where(u < pc, 3, np.where(u < pc + (1 - pc) * .42, 0, np.where(u < pc + (1 - pc) * .74, 1, 2)))
 trees = np.vstack([np.c_[sml, r.uniform(.68, 1.3, len(sml)), typ], np.c_[big, r.uniform(.85, 1.25, len(big)), np.full(len(big), 4)]])
+trees = trees[~((np.abs(trees[:, 0] - 1.4) < 11) & (trees[:, 1] > -768) & (trees[:, 1] < -725))]          # jalan masuk: dahan tidak menutupi kamera
 rk, r = scatter(13, lambda q: np.clip(.13 + .75 * (tree.query(q)[0] < 42) + .35 * (slope_at(q) > .5), 0, .92), 7)
 dr, ir = tree.query(rk); okr = clear_mask(rk, .4) | ((dr < riv[ir, 3] + 1) & (dr > riv[ir, 3] * .55) & (tpa.query(rk)[0] > 5) & (np.hypot(rk[:, 0] - 540, rk[:, 1] - 440) > 13)); rk = rk[okr]
 rtyp = r.integers(0, 3, len(rk)); rs = r.lognormal(.25, .5, len(rk)).clip(.6, 4.2)

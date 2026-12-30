@@ -7,6 +7,8 @@
 | Area | x, y | Elevasi |
 | --- | --- | --- |
 | Pintu Hutan | 0, -700 | +65,8 |
+| Guild Petualang | 13,6, -712,6 (ambang pintu) | +65,8 |
+| Portal plaza | -17,6, -706 | +65,8 |
 | Arena Hutan | -470, -250 | +101,2 |
 | Pasar Akar | -190, -130 | +99,4 |
 | Portal Kayu | 200, -130 | +99,2 |
