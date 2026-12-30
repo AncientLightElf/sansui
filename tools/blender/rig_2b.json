@@ -1,0 +1,22 @@
+{
+  "_note": "Titik sendi dalam ruang glTF sumber (tinggi 1): depan +X, kanan +Z, atas +Y.",
+  "H": 1.0, "voxel": 0.006,
+  "joints": {
+    "pelvis": [-0.005, 0.02, -0.040], "waist": [-0.010, 0.13, -0.042], "chest": [-0.012, 0.21, -0.042], "neck": [-0.020, 0.335, -0.042], "head": [-0.014, 0.385, -0.034], "top": [-0.017, 0.5, -0.035],
+    "hipL": [-0.020, 0.005, -0.085], "kneeL": [-0.066, -0.225, -0.074], "ankleL": [-0.112, -0.435, -0.090], "toeL": [-0.060, -0.490, -0.106],
+    "hipR": [0.025, 0.005, 0.005], "kneeR": [0.080, -0.225, -0.002], "ankleR": [0.062, -0.435, 0.036], "toeR": [0.118, -0.490, 0.050],
+    "clavL": [-0.015, 0.31, -0.060], "shoulderL": [-0.030, 0.295, -0.125], "elbowL": [-0.062, 0.18, -0.168], "wristL": [-0.028, 0.045, -0.235], "handL": [-0.022, -0.03, -0.255],
+    "clavR": [-0.015, 0.31, -0.022], "shoulderR": [-0.025, 0.295, 0.045], "elbowR": [-0.012, 0.18, 0.085], "wristR": [-0.012, 0.045, 0.132], "handR": [0.004, -0.02, 0.148],
+    "swordA": [-0.012, 0.06, 0.128], "swordB": [0.060, -0.12, 0.182], "swordM": [0.135, -0.28, 0.233], "swordC": [0.211, -0.497, 0.269], "tassel": [0.017, -0.21, 0.147]
+  },
+  "bones": [
+    ["pinggul", "pelvis", "waist", null], ["perut", "waist", "chest", "pinggul"], ["dada", "chest", "neck", "perut"], ["leher", "neck", "head", "dada"], ["kepala", "head", "top", "leher"],
+    ["pahaL", "hipL", "kneeL", "pinggul"], ["betisL", "kneeL", "ankleL", "pahaL"], ["kakiL", "ankleL", "toeL", "betisL"],
+    ["pahaR", "hipR", "kneeR", "pinggul"], ["betisR", "kneeR", "ankleR", "pahaR"], ["kakiR", "ankleR", "toeR", "betisR"],
+    ["bahuL", "clavL", "shoulderL", "dada"], ["lenganAL", "shoulderL", "elbowL", "bahuL"], ["lenganBL", "elbowL", "wristL", "lenganAL"], ["tanganL", "wristL", "handL", "lenganBL"],
+    ["bahuR", "clavR", "shoulderR", "dada"], ["lenganAR", "shoulderR", "elbowR", "bahuR"], ["lenganBR", "elbowR", "wristR", "lenganAR"], ["tanganR", "wristR", "handR", "lenganBR"]
+  ],
+  "rigid": [{ "bone": "tanganR", "from": "swordB", "to": "swordM", "radius": 0.022 }, { "bone": "tanganR", "from": "swordM", "to": "swordC", "radius": 0.024 }, { "bone": "tanganR", "from": "handR", "to": "swordB", "radius": 0.034 }, { "bone": "tanganR", "from": "swordB", "to": "tassel", "radius": 0.024 }],
+  "skirt": [{ "y": [-0.03, 0.10], "tail": -0.17, "leg": 0.056, "back": -0.09, "armTop": 0.13 }],
+  "neutral": { "pahaL": { "p": -11, "r": 3 }, "betisL": { "p": 4 }, "pahaR": { "p": 11, "r": -3 }, "betisR": { "p": -6 } }
+}
