@@ -1,0 +1,208 @@
+{
+ "M_Bark": {
+  "map": "bark_c",
+  "set": "bark",
+  "moss": 1
+ },
+ "M_InnerBark": {
+  "map": "innerbark_c",
+  "set": "innerbark"
+ },
+ "M_Wood": {
+  "map": "wood_c",
+  "set": "wood"
+ },
+ "M_DarkWood": {
+  "map": "darkwood_c",
+  "set": "darkwood"
+ },
+ "M_Planks": {
+  "map": "planks_c",
+  "set": "planks"
+ },
+ "M_Shingle": {
+  "map": "shingle_c",
+  "set": "shingle",
+  "moss": 0.55,
+  "side": "double"
+ },
+ "M_Stone": {
+  "map": "stone_c",
+  "set": "stone"
+ },
+ "M_Gold": {
+  "map": "gold_c",
+  "set": "gold",
+  "metal": 1
+ },
+ "M_Cloth": {
+  "map": "cloth_c",
+  "set": "cloth",
+  "side": "double"
+ },
+ "M_Rock": {
+  "map": "rock_c",
+  "set": "rock",
+  "moss": 0.8
+ },
+ "M_MossRock": {
+  "map": "mossrock_c",
+  "set": "mossrock"
+ },
+ "M_Moss": {
+  "map": "moss_c",
+  "set": "moss"
+ },
+ "M_Soil": {
+  "map": "soil_c",
+  "set": "soil"
+ },
+ "M_Banner": {
+  "map": "banner",
+  "rough": 0.9,
+  "side": "double"
+ },
+ "M_Glass": {
+  "map": "glass",
+  "rough": 0.3,
+  "emissive": [
+   1,
+   1,
+   1
+  ],
+  "emit": 1.6,
+  "emissiveMap": "glass",
+  "side": "double"
+ },
+ "M_Inlay": {
+  "map": "stone_c",
+  "set": "stone",
+  "inlay": "inlay"
+ },
+ "M_Window": {
+  "color": [
+   1,
+   0.72,
+   0.36
+  ],
+  "emissive": [
+   1,
+   0.58,
+   0.22
+  ],
+  "emit": 2.2,
+  "rough": 0.4
+ },
+ "M_Lantern": {
+  "color": [
+   1,
+   0.8,
+   0.5
+  ],
+  "emissive": [
+   1,
+   0.62,
+   0.26
+  ],
+  "emit": 7,
+  "rough": 0.3
+ },
+ "M_LanternDark": {
+  "color": [
+   0.8,
+   0.6,
+   1
+  ],
+  "emissive": [
+   0.62,
+   0.32,
+   1
+  ],
+  "emit": 6,
+  "rough": 0.3
+ },
+ "M_Crystal": {
+  "color": [
+   0.45,
+   0.3,
+   0.7
+  ],
+  "emissive": [
+   0.42,
+   0.2,
+   0.9
+  ],
+  "emit": 1.1,
+  "rough": 0.15
+ },
+ "M_Portal": {
+  "color": [
+   0.1,
+   0.5,
+   0.5
+  ],
+  "emissive": [
+   0.2,
+   0.8,
+   0.8
+  ],
+  "emit": 3,
+  "rough": 0.2
+ },
+ "M_Pod": {
+  "color": [
+   0.9,
+   0.75,
+   0.45
+  ],
+  "emissive": [
+   1,
+   0.66,
+   0.28
+  ],
+  "emit": 1.5,
+  "rough": 0.5
+ },
+ "M_Ivy": {
+  "map": "ivy",
+  "alpha": 0.45,
+  "rough": 0.75,
+  "side": "double",
+  "foliage": 1
+ },
+ "M_Leaves": {
+  "map": "leaves",
+  "alpha": 0.45,
+  "rough": 0.72,
+  "side": "double",
+  "foliage": 1
+ },
+ "M_Plants": {
+  "map": "plants",
+  "alpha": 0.45,
+  "rough": 0.7,
+  "side": "double",
+  "foliage": 1
+ },
+ "M_Canopy": {
+  "map": "canopy_c",
+  "normal": "canopy_n",
+  "rough": 0.85,
+  "foliage": 0.6
+ },
+ "M_RockScan0": {
+  "map": "rockscan0_c",
+  "normal": "rockscan0_n",
+  "rough": 0.9
+ },
+ "M_RockScan1": {
+  "map": "rockscan1_c",
+  "normal": "rockscan1_n",
+  "rough": 0.9
+ },
+ "M_RockScan2": {
+  "map": "rockscan2_c",
+  "normal": "rockscan2_n",
+  "rough": 0.9
+ }
+}

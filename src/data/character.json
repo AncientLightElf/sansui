@@ -1,0 +1,12 @@
+{
+  "_note": "Daftar karakter eksplorasi. Taruh GLB di public/assets/character/ lalu tambah entri; skala, arah, pivot, dan pemetaan klip dikoreksi di sini, bukan di kode.",
+  "defaults": { "height": 1.7, "yawOffsetDeg": 0, "footOffset": 0, "pivot": null, "clips": { "idle": null, "walk": null, "run": null, "jump": null }, "walkClipSpeed": 1.45, "runClipSpeed": 4.8 },
+  "roster": [
+    {
+      "id": "2b", "name": "Blindfolded Android Swordswoman", "file": "2b.glb",
+      "yawOffsetDeg": -90, "pivot": [-0.005, -0.04],
+      "clips": { "idle": "idle", "walk": "walk", "run": "run", "jump": "jump" },
+      "credit": "Rohan Karim, sketchfab.com/rohankarim, CC BY 4.0. Disederhanakan ke 60 ribu segitiga, diberi rig dan animasi; desain tidak diubah."
+    }
+  ]
+}

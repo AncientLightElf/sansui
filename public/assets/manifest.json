@@ -1,0 +1,2251 @@
+{
+ "version": 1,
+ "unit": "meter",
+ "axes": "GLB: Y ke atas; dunia (x timur, y utara, z elevasi) -> (x, z, -y)",
+ "models": {
+  "air-terjun": {
+   "file": "models/air-terjun.glb",
+   "v": "036e2d58",
+   "bytes": 22496,
+   "tris": {
+    "LOD0": 2352
+   },
+   "min": [
+    524.95,
+    99.65,
+    -449.56
+   ],
+   "max": [
+    553.02,
+    140.49,
+    -427.26
+   ]
+  },
+  "akar_0_1": {
+   "file": "models/akar_0_1.glb",
+   "v": "8a6591a4",
+   "bytes": 135608,
+   "tris": {
+    "COL": 1728,
+    "LOD0": 12006,
+    "LOD1": 1050
+   },
+   "min": [
+    -763.62,
+    86.44,
+    4.53
+   ],
+   "max": [
+    -403.15,
+    127.88,
+    282.13
+   ]
+  },
+  "akar_0_2": {
+   "file": "models/akar_0_2.glb",
+   "v": "71a1e033",
+   "bytes": 103984,
+   "tris": {
+    "COL": 1532,
+    "LOD0": 8352,
+    "LOD1": 898
+   },
+   "min": [
+    -749.68,
+    93.72,
+    -237.28
+   ],
+   "max": [
+    -396.28,
+    114.82,
+    7.53
+   ]
+  },
+  "akar_1_0": {
+   "file": "models/akar_1_0.glb",
+   "v": "02fbd85f",
+   "bytes": 111160,
+   "tris": {
+    "COL": 1480,
+    "LOD0": 9306,
+    "LOD1": 882
+   },
+   "min": [
+    -377.05,
+    59.98,
+    409.19
+   ],
+   "max": [
+    11.7,
+    103.33,
+    700.8
+   ]
+  },
+  "akar_1_1": {
+   "file": "models/akar_1_1.glb",
+   "v": "4a908619",
+   "bytes": 277676,
+   "tris": {
+    "COL": 3600,
+    "LOD0": 24480,
+    "LOD1": 2160
+   },
+   "min": [
+    -425.42,
+    79.82,
+    -1.38
+   ],
+   "max": [
+    4.58,
+    144.25,
+    425.47
+   ]
+  },
+  "akar_1_2": {
+   "file": "models/akar_1_2.glb",
+   "v": "109079e7",
+   "bytes": 219704,
+   "tris": {
+    "COL": 3016,
+    "LOD0": 18576,
+    "LOD1": 1780
+   },
+   "min": [
+    -400.98,
+    86.65,
+    -403.2
+   ],
+   "max": [
+    11.54,
+    142.45,
+    -9.46
+   ]
+  },
+  "akar_1_3": {
+   "file": "models/akar_1_3.glb",
+   "v": "400e43c3",
+   "bytes": 84692,
+   "tris": {
+    "COL": 1024,
+    "LOD0": 6984,
+    "LOD1": 614
+   },
+   "min": [
+    -329.52,
+    90.99,
+    -606.71
+   ],
+   "max": [
+    4.89,
+    120.26,
+    -389.39
+   ]
+  },
+  "akar_2_0": {
+   "file": "models/akar_2_0.glb",
+   "v": "aa5d8866",
+   "bytes": 144368,
+   "tris": {
+    "COL": 2108,
+    "LOD0": 12096,
+    "LOD1": 1238
+   },
+   "min": [
+    8.91,
+    66.22,
+    395.04
+   ],
+   "max": [
+    422.08,
+    103.29,
+    689.13
+   ]
+  },
+  "akar_2_1": {
+   "file": "models/akar_2_1.glb",
+   "v": "bc36eef3",
+   "bytes": 237924,
+   "tris": {
+    "COL": 3064,
+    "LOD0": 20844,
+    "LOD1": 1830
+   },
+   "min": [
+    9.91,
+    79.75,
+    -17.31
+   ],
+   "max": [
+    424.91,
+    143.42,
+    423.14
+   ]
+  },
+  "akar_2_2": {
+   "file": "models/akar_2_2.glb",
+   "v": "23daa2fe",
+   "bytes": 369716,
+   "tris": {
+    "COL": 5256,
+    "LOD0": 32040,
+    "LOD1": 3080
+   },
+   "min": [
+    -19.21,
+    78.69,
+    -424.72
+   ],
+   "max": [
+    424.85,
+    142.67,
+    11.7
+   ]
+  },
+  "akar_2_3": {
+   "file": "models/akar_2_3.glb",
+   "v": "43da9f7d",
+   "bytes": 80272,
+   "tris": {
+    "COL": 1164,
+    "LOD0": 6174,
+    "LOD1": 676
+   },
+   "min": [
+    -9.26,
+    93.7,
+    -559.57
+   ],
+   "max": [
+    244.15,
+    118.7,
+    -392.34
+   ]
+  },
+  "akar_3_0": {
+   "file": "models/akar_3_0.glb",
+   "v": "dd018253",
+   "bytes": 17312,
+   "tris": {
+    "COL": 112,
+    "LOD0": 1008,
+    "LOD1": 80
+   },
+   "min": [
+    420.98,
+    64.71,
+    585.5
+   ],
+   "max": [
+    507.85,
+    78.82,
+    594.9
+   ]
+  },
+  "akar_3_1": {
+   "file": "models/akar_3_1.glb",
+   "v": "d8769515",
+   "bytes": 121048,
+   "tris": {
+    "COL": 1728,
+    "LOD0": 9936,
+    "LOD1": 1016
+   },
+   "min": [
+    384.84,
+    85.36,
+    -11.42
+   ],
+   "max": [
+    776.4,
+    112.14,
+    238.95
+   ]
+  },
+  "akar_3_2": {
+   "file": "models/akar_3_2.glb",
+   "v": "9ea7cfc4",
+   "bytes": 149516,
+   "tris": {
+    "COL": 2032,
+    "LOD0": 12744,
+    "LOD1": 1224
+   },
+   "min": [
+    384.65,
+    80.68,
+    -400.59
+   ],
+   "max": [
+    667.66,
+    125.58,
+    23.07
+   ]
+  },
+  "akar_3_3": {
+   "file": "models/akar_3_3.glb",
+   "v": "cc4d92be",
+   "bytes": 29492,
+   "tris": {
+    "COL": 240,
+    "LOD0": 2088,
+    "LOD1": 160
+   },
+   "min": [
+    450.74,
+    91.87,
+    -488.33
+   ],
+   "max": [
+    532.17,
+    142.99,
+    -397.62
+   ]
+  },
+  "arena_post": {
+   "file": "models/arena_post.glb",
+   "v": "22ad39bc",
+   "bytes": 15592,
+   "tris": {
+    "COL": 66,
+    "LOD0": 612,
+    "LOD1": 66
+   },
+   "min": [
+    -0.29,
+    -0.4,
+    -0.29
+   ],
+   "max": [
+    0.29,
+    2.3,
+    0.29
+   ]
+  },
+  "arena_root": {
+   "file": "models/arena_root.glb",
+   "v": "00ba16a0",
+   "bytes": 25648,
+   "tris": {
+    "COL": 28,
+    "LOD0": 1540,
+    "LOD1": 120
+   },
+   "min": [
+    -0.26,
+    -0.05,
+    -0.43
+   ],
+   "max": [
+    8.26,
+    0.85,
+    0.42
+   ]
+  },
+  "batang_dalam_0": {
+   "file": "models/batang_dalam_0.glb",
+   "v": "62cdb51c",
+   "bytes": 711736,
+   "tris": {
+    "COL": 6436,
+    "LOD0": 70366,
+    "LOD1": 5398
+   },
+   "min": [
+    -115.01,
+    96.65,
+    -114.66
+   ],
+   "max": [
+    115.71,
+    280.29,
+    115.85
+   ]
+  },
+  "batang_dalam_1": {
+   "file": "models/batang_dalam_1.glb",
+   "v": "b22ae536",
+   "bytes": 516564,
+   "tris": {
+    "COL": 4688,
+    "LOD0": 49720,
+    "LOD1": 4152
+   },
+   "min": [
+    -87.99,
+    276.26,
+    -88.56
+   ],
+   "max": [
+    88.33,
+    410.15,
+    88.55
+   ]
+  },
+  "batang_dalam_2": {
+   "file": "models/batang_dalam_2.glb",
+   "v": "f86e732d",
+   "bytes": 471456,
+   "tris": {
+    "COL": 4336,
+    "LOD0": 44672,
+    "LOD1": 3600
+   },
+   "min": [
+    -78.92,
+    406.26,
+    -79.88
+   ],
+   "max": [
+    79.76,
+    530.13,
+    79.34
+   ]
+  },
+  "batang_dalam_3": {
+   "file": "models/batang_dalam_3.glb",
+   "v": "64034045",
+   "bytes": 951564,
+   "tris": {
+    "COL": 9436,
+    "LOD0": 96196,
+    "LOD1": 8444
+   },
+   "min": [
+    -71.84,
+    526.25,
+    -72.6
+   ],
+   "max": [
+    72.38,
+    800,
+    72.27
+   ]
+  },
+  "batang_dalam_4": {
+   "file": "models/batang_dalam_4.glb",
+   "v": "a7706ea8",
+   "bytes": 869200,
+   "tris": {
+    "COL": 8432,
+    "LOD0": 86592,
+    "LOD1": 7696
+   },
+   "min": [
+    -56.12,
+    796.26,
+    -56.55
+   ],
+   "max": [
+    56.19,
+    1040,
+    55.66
+   ]
+  },
+  "batang_dalam_5": {
+   "file": "models/batang_dalam_5.glb",
+   "v": "3a7fcd81",
+   "bytes": 116528,
+   "tris": {
+    "COL": 492,
+    "LOD0": 9992,
+    "LOD1": 664
+   },
+   "min": [
+    -40.73,
+    1036.26,
+    -40.87
+   ],
+   "max": [
+    41.05,
+    1104,
+    41.14
+   ]
+  },
+  "batang_luar_0": {
+   "file": "models/batang_luar_0.glb",
+   "v": "45946567",
+   "bytes": 790208,
+   "tris": {
+    "COL": 756,
+    "LOD0": 104764,
+    "LOD1": 6432
+   },
+   "min": [
+    -177.86,
+    99.02,
+    -178.86
+   ],
+   "max": [
+    180.53,
+    280,
+    175.09
+   ]
+  },
+  "batang_luar_1": {
+   "file": "models/batang_luar_1.glb",
+   "v": "68e559d0",
+   "bytes": 432704,
+   "tris": {
+    "COL": 936,
+    "LOD0": 47652,
+    "LOD1": 3168
+   },
+   "min": [
+    -106.9,
+    279.4,
+    -105.17
+   ],
+   "max": [
+    106,
+    410,
+    105
+   ]
+  },
+  "batang_luar_2": {
+   "file": "models/batang_luar_2.glb",
+   "v": "aba783ec",
+   "bytes": 320996,
+   "tris": {
+    "COL": 816,
+    "LOD0": 35696,
+    "LOD1": 2296
+   },
+   "min": [
+    -94.88,
+    409.4,
+    -96.16
+   ],
+   "max": [
+    96.34,
+    530,
+    95.54
+   ]
+  },
+  "batang_luar_3": {
+   "file": "models/batang_luar_3.glb",
+   "v": "ca97bbe6",
+   "bytes": 626796,
+   "tris": {
+    "COL": 936,
+    "LOD0": 70164,
+    "LOD1": 6336
+   },
+   "min": [
+    -87.1,
+    529.4,
+    -87.23
+   ],
+   "max": [
+    86.53,
+    800,
+    87.09
+   ]
+  },
+  "batang_luar_4": {
+   "file": "models/batang_luar_4.glb",
+   "v": "1c1de034",
+   "bytes": 583692,
+   "tris": {
+    "COL": 936,
+    "LOD0": 65340,
+    "LOD1": 5940
+   },
+   "min": [
+    -68.83,
+    799.4,
+    -68.51
+   ],
+   "max": [
+    69.13,
+    1040,
+    68.56
+   ]
+  },
+  "batang_luar_5": {
+   "file": "models/batang_luar_5.glb",
+   "v": "548a593a",
+   "bytes": 226436,
+   "tris": {
+    "COL": 816,
+    "LOD0": 24656,
+    "LOD1": 656
+   },
+   "min": [
+    -51.71,
+    1039.4,
+    -51.8
+   ],
+   "max": [
+    51.72,
+    1085,
+    51.68
+   ]
+  },
+  "batang_luar_6": {
+   "file": "models/batang_luar_6.glb",
+   "v": "4a99afdd",
+   "bytes": 322528,
+   "tris": {
+    "COL": 576,
+    "LOD0": 43200,
+    "LOD1": 4224
+   },
+   "min": [
+    -47.09,
+    1084.4,
+    -47.13
+   ],
+   "max": [
+    47.2,
+    1440,
+    47.08
+   ]
+  },
+  "bench": {
+   "file": "models/bench.glb",
+   "v": "ce769395",
+   "bytes": 8860,
+   "tris": {
+    "COL": 28,
+    "LOD0": 148,
+    "LOD1": 148
+   },
+   "min": [
+    -0.72,
+    -0.1,
+    -2.02
+   ],
+   "max": [
+    0.25,
+    0.48,
+    2.02
+   ]
+  },
+  "broad": {
+   "file": "models/broad.glb",
+   "v": "0092dc08",
+   "bytes": 6544,
+   "tris": {
+    "LOD0": 64,
+    "LOD1": 20
+   },
+   "min": [
+    -0.25,
+    -0.02,
+    -0.24
+   ],
+   "max": [
+    0.28,
+    0.29,
+    0.33
+   ]
+  },
+  "bush": {
+   "file": "models/bush.glb",
+   "v": "ec933385",
+   "bytes": 6680,
+   "tris": {
+    "LOD0": 52,
+    "LOD1": 18
+   },
+   "min": [
+    -1.23,
+    -1.25,
+    -1.27
+   ],
+   "max": [
+    1.45,
+    1.51,
+    1.31
+   ]
+  },
+  "dahan_jauh": {
+   "file": "models/dahan_jauh.glb",
+   "v": "17ff303c",
+   "bytes": 35452,
+   "tris": {
+    "LOD0": 3094
+   },
+   "min": [
+    -335.78,
+    246.5,
+    -267.97
+   ],
+   "max": [
+    310.15,
+    1060.55,
+    280.32
+   ]
+  },
+  "dark-elf": {
+   "file": "models/dark-elf.glb",
+   "v": "7806e0bf",
+   "bytes": 475468,
+   "tris": {
+    "COL": 2284,
+    "LOD0": 40516
+   },
+   "min": [
+    -307.46,
+    29.11,
+    -242.04
+   ],
+   "max": [
+    -143.97,
+    110.81,
+    -104.3
+   ]
+  },
+  "fence": {
+   "file": "models/fence.glb",
+   "v": "74287bfa",
+   "bytes": 13244,
+   "tris": {
+    "LOD0": 224,
+    "LOD1": 82
+   },
+   "min": [
+    -0.1,
+    -0.35,
+    -0.1
+   ],
+   "max": [
+    2.08,
+    1.13,
+    0.1
+   ]
+  },
+  "fern": {
+   "file": "models/fern.glb",
+   "v": "d2ff8aae",
+   "bytes": 6980,
+   "tris": {
+    "LOD0": 90,
+    "LOD1": 20
+   },
+   "min": [
+    -0.51,
+    -0.02,
+    -0.53
+   ],
+   "max": [
+    0.47,
+    0.39,
+    0.47
+   ]
+  },
+  "flower_violet": {
+   "file": "models/flower_violet.glb",
+   "v": "f08732f6",
+   "bytes": 6928,
+   "tris": {
+    "LOD0": 48,
+    "LOD1": 36
+   },
+   "min": [
+    -0.2,
+    0,
+    -0.14
+   ],
+   "max": [
+    0.27,
+    0.45,
+    0.36
+   ]
+  },
+  "flower_white": {
+   "file": "models/flower_white.glb",
+   "v": "c5b6f180",
+   "bytes": 6924,
+   "tris": {
+    "LOD0": 48,
+    "LOD1": 36
+   },
+   "min": [
+    -0.24,
+    0,
+    -0.29
+   ],
+   "max": [
+    0.14,
+    0.39,
+    0.19
+   ]
+  },
+  "gerbang": {
+   "file": "models/gerbang.glb",
+   "v": "51bb90dc",
+   "bytes": 2073392,
+   "tris": {
+    "COL": 944,
+    "LOD0": 125768,
+    "LOD1": 42898
+   },
+   "min": [
+    -35.25,
+    62.76,
+    677.38
+   ],
+   "max": [
+    29.99,
+    115.39,
+    717.7
+   ]
+  },
+  "grass": {
+   "file": "models/grass.glb",
+   "v": "64f86e86",
+   "bytes": 5076,
+   "tris": {
+    "LOD0": 6,
+    "LOD1": 4
+   },
+   "min": [
+    -0.39,
+    -0.02,
+    -0.4
+   ],
+   "max": [
+    0.33,
+    0.48,
+    0.34
+   ]
+  },
+  "guild": {
+   "file": "models/guild.glb",
+   "v": "a914fd7d",
+   "bytes": 288228,
+   "tris": {
+    "COL": 494,
+    "LOD0": 18982
+   },
+   "min": [
+    6.7,
+    64.76,
+    704.76
+   ],
+   "max": [
+    28.41,
+    81.46,
+    725.84
+   ]
+  },
+  "house_a": {
+   "file": "models/house_a.glb",
+   "v": "5c449be1",
+   "bytes": 120004,
+   "tris": {
+    "COL": 232,
+    "LOD0": 4854,
+    "LOD1": 1124
+   },
+   "min": [
+    -6.16,
+    -0.53,
+    -4.48
+   ],
+   "max": [
+    2.76,
+    7.5,
+    4.47
+   ]
+  },
+  "house_b": {
+   "file": "models/house_b.glb",
+   "v": "d3735ffb",
+   "bytes": 161836,
+   "tris": {
+    "COL": 336,
+    "LOD0": 8210,
+    "LOD1": 1588
+   },
+   "min": [
+    -5.31,
+    -0.43,
+    -5.19
+   ],
+   "max": [
+    2.31,
+    5.72,
+    5.19
+   ]
+  },
+  "house_c": {
+   "file": "models/house_c.glb",
+   "v": "947370ef",
+   "bytes": 149700,
+   "tris": {
+    "COL": 232,
+    "LOD0": 6732,
+    "LOD1": 1048
+   },
+   "min": [
+    -5.59,
+    -0.58,
+    -4.09
+   ],
+   "max": [
+    2.49,
+    7.4,
+    4.09
+   ]
+  },
+  "house_platform": {
+   "file": "models/house_platform.glb",
+   "v": "a17696e7",
+   "bytes": 43400,
+   "tris": {
+    "COL": 80,
+    "LOD0": 2014,
+    "LOD1": 312
+   },
+   "min": [
+    -6.39,
+    -5.51,
+    -6.39
+   ],
+   "max": [
+    7.34,
+    0,
+    6.39
+   ]
+  },
+  "ivy": {
+   "file": "models/ivy.glb",
+   "v": "ddd2a620",
+   "bytes": 5988,
+   "tris": {
+    "LOD0": 120,
+    "LOD1": 8
+   },
+   "min": [
+    -0.35,
+    -6,
+    -1.5
+   ],
+   "max": [
+    0.63,
+    0,
+    1.5
+   ]
+  },
+  "jembatan-gantung-1040": {
+   "file": "models/jembatan-gantung-1040.glb",
+   "v": "ae480ab3",
+   "bytes": 38828,
+   "tris": {
+    "COL": 320,
+    "LOD0": 3360
+   },
+   "min": [
+    -55.57,
+    1039.07,
+    -135
+   ],
+   "max": [
+    63.94,
+    1043.54,
+    129.28
+   ]
+  },
+  "jembatan-gantung-280": {
+   "file": "models/jembatan-gantung-280.glb",
+   "v": "a4d45c02",
+   "bytes": 55964,
+   "tris": {
+    "COL": 480,
+    "LOD0": 5040
+   },
+   "min": [
+    -221.69,
+    271.86,
+    -188.08
+   ],
+   "max": [
+    209.37,
+    285.05,
+    185.56
+   ]
+  },
+  "jembatan-gantung-530": {
+   "file": "models/jembatan-gantung-530.glb",
+   "v": "94e432b8",
+   "bytes": 55896,
+   "tris": {
+    "COL": 480,
+    "LOD0": 5040
+   },
+   "min": [
+    -183.57,
+    520.13,
+    -181.37
+   ],
+   "max": [
+    172.82,
+    533.84,
+    176.35
+   ]
+  },
+  "jembatan-gantung-800": {
+   "file": "models/jembatan-gantung-800.glb",
+   "v": "99b83da1",
+   "bytes": 56740,
+   "tris": {
+    "COL": 480,
+    "LOD0": 5040
+   },
+   "min": [
+    -172.59,
+    791.43,
+    -168.39
+   ],
+   "max": [
+    171.43,
+    804.31,
+    173.54
+   ]
+  },
+  "jembatan-selatan": {
+   "file": "models/jembatan-selatan.glb",
+   "v": "12e227c8",
+   "bytes": 165092,
+   "tris": {
+    "COL": 328,
+    "LOD0": 10836
+   },
+   "min": [
+    437.5,
+    74.08,
+    557.84
+   ],
+   "max": [
+    501.75,
+    82.02,
+    566.32
+   ]
+  },
+  "lantern_dark": {
+   "file": "models/lantern_dark.glb",
+   "v": "f903f875",
+   "bytes": 15508,
+   "tris": {
+    "LOD0": 324,
+    "LOD1": 54
+   },
+   "min": [
+    -0.52,
+    -0.48,
+    -0.19
+   ],
+   "max": [
+    0.64,
+    0.47,
+    0.19
+   ]
+  },
+  "lantern_hook": {
+   "file": "models/lantern_hook.glb",
+   "v": "2108d243",
+   "bytes": 17412,
+   "tris": {
+    "LOD0": 432,
+    "LOD1": 80
+   },
+   "min": [
+    -0.14,
+    -0.26,
+    -0.19
+   ],
+   "max": [
+    0.77,
+    2.94,
+    0.19
+   ]
+  },
+  "lantern_post": {
+   "file": "models/lantern_post.glb",
+   "v": "97cdbcea",
+   "bytes": 20692,
+   "tris": {
+    "LOD0": 560,
+    "LOD1": 60
+   },
+   "min": [
+    -0.2,
+    -0.1,
+    -0.28
+   ],
+   "max": [
+    0.2,
+    3.08,
+    0.28
+   ]
+  },
+  "lantern_wall": {
+   "file": "models/lantern_wall.glb",
+   "v": "fcc5483d",
+   "bytes": 15504,
+   "tris": {
+    "LOD0": 324,
+    "LOD1": 54
+   },
+   "min": [
+    -0.52,
+    -0.48,
+    -0.19
+   ],
+   "max": [
+    0.64,
+    0.47,
+    0.19
+   ]
+  },
+  "lift": {
+   "file": "models/lift.glb",
+   "v": "c00fd40e",
+   "bytes": 71664,
+   "tris": {
+    "LOD0": 4876,
+    "LOD1": 44
+   },
+   "min": [
+    -2.76,
+    -0.3,
+    -2.86
+   ],
+   "max": [
+    2.76,
+    5.4,
+    2.86
+   ]
+  },
+  "paviliun": {
+   "file": "models/paviliun.glb",
+   "v": "b140d4ca",
+   "bytes": 313416,
+   "tris": {
+    "COL": 768,
+    "LOD0": 21800
+   },
+   "min": [
+    380.19,
+    93.21,
+    -119.31
+   ],
+   "max": [
+    463.57,
+    103.61,
+    -75.23
+   ]
+  },
+  "planter_a": {
+   "file": "models/planter_a.glb",
+   "v": "b120ed34",
+   "bytes": 40788,
+   "tris": {
+    "COL": 40,
+    "LOD0": 1348,
+    "LOD1": 246
+   },
+   "min": [
+    -2.83,
+    -0.1,
+    -2.25
+   ],
+   "max": [
+    2.19,
+    6.21,
+    2.44
+   ]
+  },
+  "planter_b": {
+   "file": "models/planter_b.glb",
+   "v": "e04ceb85",
+   "bytes": 28328,
+   "tris": {
+    "COL": 40,
+    "LOD0": 884,
+    "LOD1": 200
+   },
+   "min": [
+    -1.99,
+    -0.1,
+    -1.99
+   ],
+   "max": [
+    2.04,
+    2.59,
+    2
+   ]
+  },
+  "portal": {
+   "file": "models/portal.glb",
+   "v": "e4e10493",
+   "bytes": 220580,
+   "tris": {
+    "COL": 760,
+    "LOD0": 15504
+   },
+   "min": [
+    192.95,
+    97.84,
+    121.98
+   ],
+   "max": [
+    210.47,
+    116.1,
+    140.61
+   ]
+  },
+  "puff": {
+   "file": "models/puff.glb",
+   "v": "0c68d4d7",
+   "bytes": 52804,
+   "tris": {
+    "LOD0": 2196,
+    "LOD1": 434
+   },
+   "min": [
+    -1.62,
+    -0.64,
+    -1.34
+   ],
+   "max": [
+    1.26,
+    0.97,
+    1.3
+   ]
+  },
+  "rail": {
+   "file": "models/rail.glb",
+   "v": "0549cd76",
+   "bytes": 17292,
+   "tris": {
+    "LOD0": 546,
+    "LOD1": 140
+   },
+   "min": [
+    -0.08,
+    -0.05,
+    -0.08
+   ],
+   "max": [
+    2.01,
+    1.25,
+    0.08
+   ]
+  },
+  "rail_dark": {
+   "file": "models/rail_dark.glb",
+   "v": "ab4904f5",
+   "bytes": 15156,
+   "tris": {
+    "LOD0": 546,
+    "LOD1": 140
+   },
+   "min": [
+    -0.08,
+    -0.05,
+    -0.08
+   ],
+   "max": [
+    2.01,
+    1.25,
+    0.08
+   ]
+  },
+  "rock_0": {
+   "file": "models/rock_0.glb",
+   "v": "fa1dd3e6",
+   "bytes": 59272,
+   "tris": {
+    "COL": 164,
+    "LOD0": 1654,
+    "LOD1": 264
+   },
+   "min": [
+    -1,
+    -0.12,
+    -0.69
+   ],
+   "max": [
+    1,
+    1.31,
+    0.69
+   ]
+  },
+  "rock_1": {
+   "file": "models/rock_1.glb",
+   "v": "d1122744",
+   "bytes": 19908,
+   "tris": {
+    "COL": 50,
+    "LOD0": 500,
+    "LOD1": 100
+   },
+   "min": [
+    -0.89,
+    -0.12,
+    -1
+   ],
+   "max": [
+    0.88,
+    0.81,
+    1
+   ]
+  },
+  "rock_2": {
+   "file": "models/rock_2.glb",
+   "v": "4c01937e",
+   "bytes": 28772,
+   "tris": {
+    "COL": 79,
+    "LOD0": 806,
+    "LOD1": 160
+   },
+   "min": [
+    -1,
+    -0.13,
+    -0.77
+   ],
+   "max": [
+    1,
+    0.88,
+    0.77
+   ]
+  },
+  "rope_rail": {
+   "file": "models/rope_rail.glb",
+   "v": "a3b13e9f",
+   "bytes": 9036,
+   "tris": {
+    "LOD0": 108,
+    "LOD1": 40
+   },
+   "min": [
+    -0.05,
+    -0.2,
+    -0.04
+   ],
+   "max": [
+    2,
+    1.05,
+    0.04
+   ]
+  },
+  "spray": {
+   "file": "models/spray.glb",
+   "v": "b4924257",
+   "bytes": 7908,
+   "tris": {
+    "LOD0": 88,
+    "LOD1": 28
+   },
+   "min": [
+    -5.97,
+    -4.67,
+    -5.76
+   ],
+   "max": [
+    5.08,
+    4.34,
+    5.66
+   ]
+  },
+  "stall_a": {
+   "file": "models/stall_a.glb",
+   "v": "b33e5898",
+   "bytes": 120644,
+   "tris": {
+    "COL": 140,
+    "LOD0": 6636,
+    "LOD1": 412
+   },
+   "min": [
+    -1.65,
+    -0.2,
+    -2.56
+   ],
+   "max": [
+    2.06,
+    3.06,
+    2.55
+   ]
+  },
+  "stall_b": {
+   "file": "models/stall_b.glb",
+   "v": "50084f9d",
+   "bytes": 121916,
+   "tris": {
+    "COL": 140,
+    "LOD0": 6636,
+    "LOD1": 412
+   },
+   "min": [
+    -1.65,
+    -0.2,
+    -2.26
+   ],
+   "max": [
+    2.06,
+    3.06,
+    2.25
+   ]
+  },
+  "stall_c": {
+   "file": "models/stall_c.glb",
+   "v": "ce0d4913",
+   "bytes": 121532,
+   "tris": {
+    "COL": 140,
+    "LOD0": 6636,
+    "LOD1": 412
+   },
+   "min": [
+    -1.65,
+    -0.2,
+    -2.76
+   ],
+   "max": [
+    2.06,
+    3.06,
+    2.75
+   ]
+  },
+  "sungai": {
+   "file": "models/sungai.glb",
+   "v": "c066a53b",
+   "bytes": 44344,
+   "tris": {
+    "LOD0": 6060
+   },
+   "min": [
+    407.05,
+    55,
+    -744.2
+   ],
+   "max": [
+    737.03,
+    168,
+    815.36
+   ]
+  },
+  "tajuk": {
+   "file": "models/tajuk.glb",
+   "v": "22c5b8db",
+   "bytes": 238728,
+   "tris": {
+    "LOD0": 22940
+   },
+   "min": [
+    -596.47,
+    628.4,
+    -665.02
+   ],
+   "max": [
+    657.88,
+    1432.39,
+    645.32
+   ]
+  },
+  "target": {
+   "file": "models/target.glb",
+   "v": "d2e01401",
+   "bytes": 14524,
+   "tris": {
+    "COL": 80,
+    "LOD0": 452,
+    "LOD1": 452
+   },
+   "min": [
+    -1.04,
+    -0.12,
+    -0.79
+   ],
+   "max": [
+    0.14,
+    2.01,
+    0.79
+   ]
+  },
+  "tebing": {
+   "file": "models/tebing.glb",
+   "v": "51200b8b",
+   "bytes": 47680,
+   "tris": {
+    "COL": 640,
+    "LOD0": 4386
+   },
+   "min": [
+    426.7,
+    95.78,
+    -518.53
+   ],
+   "max": [
+    653.81,
+    146.24,
+    -360.23
+   ]
+  },
+  "tingkat-aula-410": {
+   "file": "models/tingkat-aula-410.glb",
+   "v": "e0586992",
+   "bytes": 321060,
+   "tris": {
+    "COL": 980,
+    "LOD0": 28701,
+    "LOD1": 848
+   },
+   "min": [
+    -93.56,
+    393.81,
+    -100.92
+   ],
+   "max": [
+    93.55,
+    455.03,
+    100.92
+   ]
+  },
+  "tingkat-dahan-1040-b0": {
+   "file": "models/tingkat-dahan-1040-b0.glb",
+   "v": "28b2bf05",
+   "bytes": 57624,
+   "tris": {
+    "COL": 536,
+    "LOD0": 3544,
+    "LOD1": 742
+   },
+   "min": [
+    -28.48,
+    1017.85,
+    39.42
+   ],
+   "max": [
+    45.74,
+    1059.08,
+    212.8
+   ]
+  },
+  "tingkat-dahan-1040-b1": {
+   "file": "models/tingkat-dahan-1040-b1.glb",
+   "v": "c27c20be",
+   "bytes": 57712,
+   "tris": {
+    "COL": 536,
+    "LOD0": 3516,
+    "LOD1": 742
+   },
+   "min": [
+    9.22,
+    1016.98,
+    28.9
+   ],
+   "max": [
+    115.8,
+    1058.71,
+    186.72
+   ]
+  },
+  "tingkat-dahan-1040-b2": {
+   "file": "models/tingkat-dahan-1040-b2.glb",
+   "v": "343e4af0",
+   "bytes": 59452,
+   "tris": {
+    "COL": 568,
+    "LOD0": 3668,
+    "LOD1": 776
+   },
+   "min": [
+    -23.26,
+    1016.7,
+    -220.52
+   ],
+   "max": [
+    51.77,
+    1060.56,
+    -39.44
+   ]
+  },
+  "tingkat-dahan-1040-b3": {
+   "file": "models/tingkat-dahan-1040-b3.glb",
+   "v": "628f2e17",
+   "bytes": 55552,
+   "tris": {
+    "COL": 528,
+    "LOD0": 3336,
+    "LOD1": 704
+   },
+   "min": [
+    -102.99,
+    1016.54,
+    -179.23
+   ],
+   "max": [
+    -8.82,
+    1056.03,
+    -28.43
+   ]
+  },
+  "tingkat-dahan-1040": {
+   "file": "models/tingkat-dahan-1040.glb",
+   "v": "4eec0074",
+   "bytes": 78292,
+   "tris": {
+    "COL": 336,
+    "LOD0": 5728,
+    "LOD1": 304
+   },
+   "min": [
+    -34.18,
+    1034.61,
+    -40.51
+   ],
+   "max": [
+    34.17,
+    1040,
+    40.51
+   ]
+  },
+  "tingkat-dahan-280-b0": {
+   "file": "models/tingkat-dahan-280-b0.glb",
+   "v": "725fab9f",
+   "bytes": 78184,
+   "tris": {
+    "COL": 744,
+    "LOD0": 5080,
+    "LOD1": 1040
+   },
+   "min": [
+    29.63,
+    242.5,
+    62.63
+   ],
+   "max": [
+    176.83,
+    296.05,
+    268.92
+   ]
+  },
+  "tingkat-dahan-280-b1": {
+   "file": "models/tingkat-dahan-280-b1.glb",
+   "v": "e230a064",
+   "bytes": 76716,
+   "tris": {
+    "COL": 736,
+    "LOD0": 5008,
+    "LOD1": 1032
+   },
+   "min": [
+    81.64,
+    245.14,
+    -9.15
+   ],
+   "max": [
+    310.17,
+    292.68,
+    82.71
+   ]
+  },
+  "tingkat-dahan-280-b2": {
+   "file": "models/tingkat-dahan-280-b2.glb",
+   "v": "59cc162b",
+   "bytes": 77384,
+   "tris": {
+    "COL": 736,
+    "LOD0": 5008,
+    "LOD1": 1032
+   },
+   "min": [
+    63.21,
+    242.64,
+    -192.14
+   ],
+   "max": [
+    268.56,
+    295.79,
+    -31.83
+   ]
+  },
+  "tingkat-dahan-280-b3": {
+   "file": "models/tingkat-dahan-280-b3.glb",
+   "v": "36e4d2bd",
+   "bytes": 76916,
+   "tris": {
+    "COL": 728,
+    "LOD0": 4956,
+    "LOD1": 1024
+   },
+   "min": [
+    -173.64,
+    241.41,
+    -261.42
+   ],
+   "max": [
+    -30.79,
+    297.28,
+    -63.38
+   ]
+  },
+  "tingkat-dahan-280-b4": {
+   "file": "models/tingkat-dahan-280-b4.glb",
+   "v": "13eb2c4c",
+   "bytes": 85336,
+   "tris": {
+    "COL": 816,
+    "LOD0": 5684,
+    "LOD1": 1160
+   },
+   "min": [
+    -335.81,
+    244,
+    -94.69
+   ],
+   "max": [
+    -81.05,
+    296.68,
+    5.6
+   ]
+  },
+  "tingkat-dahan-280-b5": {
+   "file": "models/tingkat-dahan-280-b5.glb",
+   "v": "2a122294",
+   "bytes": 76796,
+   "tris": {
+    "COL": 728,
+    "LOD0": 4956,
+    "LOD1": 1024
+   },
+   "min": [
+    -262.05,
+    242.73,
+    30.27
+   ],
+   "max": [
+    -62.25,
+    294.86,
+    176.39
+   ]
+  },
+  "tingkat-dahan-280": {
+   "file": "models/tingkat-dahan-280.glb",
+   "v": "b64f2143",
+   "bytes": 83052,
+   "tris": {
+    "COL": 352,
+    "LOD0": 6136,
+    "LOD1": 320
+   },
+   "min": [
+    -86.21,
+    274.59,
+    -81.29
+   ],
+   "max": [
+    86.22,
+    280.01,
+    81.32
+   ]
+  },
+  "tingkat-dahan-530-b0": {
+   "file": "models/tingkat-dahan-530-b0.glb",
+   "v": "23fda92b",
+   "bytes": 81132,
+   "tris": {
+    "COL": 776,
+    "LOD0": 5360,
+    "LOD1": 1096
+   },
+   "min": [
+    -298.67,
+    499.72,
+    6.39
+   ],
+   "max": [
+    -62.33,
+    541.48,
+    106.91
+   ]
+  },
+  "tingkat-dahan-530-b1": {
+   "file": "models/tingkat-dahan-530-b1.glb",
+   "v": "08d87306",
+   "bytes": 72504,
+   "tris": {
+    "COL": 688,
+    "LOD0": 4640,
+    "LOD1": 968
+   },
+   "min": [
+    -125.04,
+    496.7,
+    56.19
+   ],
+   "max": [
+    -16.24,
+    547.63,
+    259.25
+   ]
+  },
+  "tingkat-dahan-530-b2": {
+   "file": "models/tingkat-dahan-530-b2.glb",
+   "v": "de3ddf32",
+   "bytes": 77872,
+   "tris": {
+    "COL": 760,
+    "LOD0": 5088,
+    "LOD1": 1058
+   },
+   "min": [
+    3.59,
+    498.58,
+    62.26
+   ],
+   "max": [
+    119.95,
+    545.21,
+    292.6
+   ]
+  },
+  "tingkat-dahan-530-b3": {
+   "file": "models/tingkat-dahan-530-b3.glb",
+   "v": "89ce76b1",
+   "bytes": 69308,
+   "tris": {
+    "COL": 664,
+    "LOD0": 4432,
+    "LOD1": 912
+   },
+   "min": [
+    62,
+    497.8,
+    -92.14
+   ],
+   "max": [
+    269.27,
+    544.23,
+    -5.71
+   ]
+  },
+  "tingkat-dahan-530-b4": {
+   "file": "models/tingkat-dahan-530-b4.glb",
+   "v": "482b828b",
+   "bytes": 72412,
+   "tris": {
+    "COL": 688,
+    "LOD0": 4640,
+    "LOD1": 968
+   },
+   "min": [
+    18.31,
+    499.11,
+    -259.81
+   ],
+   "max": [
+    129.03,
+    546.3,
+    -56.22
+   ]
+  },
+  "tingkat-dahan-530-b5": {
+   "file": "models/tingkat-dahan-530-b5.glb",
+   "v": "f33240b5",
+   "bytes": 72856,
+   "tris": {
+    "COL": 696,
+    "LOD0": 4712,
+    "LOD1": 968
+   },
+   "min": [
+    -94.25,
+    498.68,
+    -277.85
+   ],
+   "max": [
+    -6.14,
+    545.08,
+    -62.4
+   ]
+  },
+  "tingkat-dahan-530": {
+   "file": "models/tingkat-dahan-530.glb",
+   "v": "a09ad1cb",
+   "bytes": 83296,
+   "tris": {
+    "COL": 352,
+    "LOD0": 6136,
+    "LOD1": 320
+   },
+   "min": [
+    -68.71,
+    524.62,
+    -68.71
+   ],
+   "max": [
+    68.71,
+    530,
+    68.71
+   ]
+  },
+  "tingkat-dahan-800-b0": {
+   "file": "models/tingkat-dahan-800-b0.glb",
+   "v": "fe77d1d1",
+   "bytes": 71996,
+   "tris": {
+    "COL": 688,
+    "LOD0": 4640,
+    "LOD1": 968
+   },
+   "min": [
+    -11.3,
+    772.86,
+    -266.97
+   ],
+   "max": [
+    79.78,
+    819.14,
+    -52.17
+   ]
+  },
+  "tingkat-dahan-800-b1": {
+   "file": "models/tingkat-dahan-800-b1.glb",
+   "v": "1cf13f17",
+   "bytes": 73280,
+   "tris": {
+    "COL": 696,
+    "LOD0": 4712,
+    "LOD1": 968
+   },
+   "min": [
+    -155.52,
+    774.32,
+    -227.74
+   ],
+   "max": [
+    -20.1,
+    814.07,
+    -37.79
+   ]
+  },
+  "tingkat-dahan-800-b2": {
+   "file": "models/tingkat-dahan-800-b2.glb",
+   "v": "5a3b11f0",
+   "bytes": 72452,
+   "tris": {
+    "COL": 696,
+    "LOD0": 4712,
+    "LOD1": 968
+   },
+   "min": [
+    -271.19,
+    771.87,
+    -61.08
+   ],
+   "max": [
+    -52.19,
+    814.58,
+    19.26
+   ]
+  },
+  "tingkat-dahan-800-b3": {
+   "file": "models/tingkat-dahan-800-b3.glb",
+   "v": "f1d7a456",
+   "bytes": 67556,
+   "tris": {
+    "COL": 648,
+    "LOD0": 4308,
+    "LOD1": 896
+   },
+   "min": [
+    -47.94,
+    772.8,
+    52.28
+   ],
+   "max": [
+    20.52,
+    816.55,
+    254.93
+   ]
+  },
+  "tingkat-dahan-800-b4": {
+   "file": "models/tingkat-dahan-800-b4.glb",
+   "v": "4eccaa21",
+   "bytes": 72864,
+   "tris": {
+    "COL": 696,
+    "LOD0": 4684,
+    "LOD1": 968
+   },
+   "min": [
+    20.3,
+    772.36,
+    37.36
+   ],
+   "max": [
+    157.71,
+    814.26,
+    230.51
+   ]
+  },
+  "tingkat-dahan-800-b5": {
+   "file": "models/tingkat-dahan-800-b5.glb",
+   "v": "4b4d2626",
+   "bytes": 63820,
+   "tris": {
+    "COL": 616,
+    "LOD0": 4036,
+    "LOD1": 840
+   },
+   "min": [
+    52.02,
+    773.28,
+    -15.56
+   ],
+   "max": [
+    247.05,
+    818.67,
+    49.72
+   ]
+  },
+  "tingkat-dahan-800": {
+   "file": "models/tingkat-dahan-800.glb",
+   "v": "a7c8a336",
+   "bytes": 83392,
+   "tris": {
+    "COL": 352,
+    "LOD0": 6136,
+    "LOD1": 320
+   },
+   "min": [
+    -55.24,
+    794.59,
+    -55.24
+   ],
+   "max": [
+    55.24,
+    800,
+    55.24
+   ]
+  },
+  "tree_0": {
+   "file": "models/tree_0.glb",
+   "v": "705d1a40",
+   "bytes": 60752,
+   "tris": {
+    "LOD0": 2430,
+    "LOD1": 520
+   },
+   "min": [
+    -8.86,
+    -0.82,
+    -8.94
+   ],
+   "max": [
+    7.62,
+    18.87,
+    7.84
+   ]
+  },
+  "tree_1": {
+   "file": "models/tree_1.glb",
+   "v": "6532dc4a",
+   "bytes": 65616,
+   "tris": {
+    "LOD0": 2751,
+    "LOD1": 574
+   },
+   "min": [
+    -7.05,
+    -0.85,
+    -6.81
+   ],
+   "max": [
+    6.98,
+    23.04,
+    8.68
+   ]
+  },
+  "tree_2": {
+   "file": "models/tree_2.glb",
+   "v": "ed16e225",
+   "bytes": 48956,
+   "tris": {
+    "LOD0": 1985,
+    "LOD1": 414
+   },
+   "min": [
+    -6.39,
+    -0.83,
+    -5.68
+   ],
+   "max": [
+    5.91,
+    14.36,
+    7.31
+   ]
+  },
+  "tree_3": {
+   "file": "models/tree_3.glb",
+   "v": "0c54cfef",
+   "bytes": 20988,
+   "tris": {
+    "LOD0": 516,
+    "LOD1": 108
+   },
+   "min": [
+    -8.96,
+    -0.51,
+    -8.67
+   ],
+   "max": [
+    8.66,
+    24.65,
+    8.75
+   ]
+  },
+  "tree_4": {
+   "file": "models/tree_4.glb",
+   "v": "f21a892d",
+   "bytes": 119400,
+   "tris": {
+    "LOD0": 4904,
+    "LOD1": 1224
+   },
+   "min": [
+    -17.53,
+    -0.95,
+    -16.44
+   ],
+   "max": [
+    16.65,
+    37.94,
+    20.48
+   ]
+  },
+  "watch_hut": {
+   "file": "models/watch_hut.glb",
+   "v": "0ab62385",
+   "bytes": 128056,
+   "tris": {
+    "COL": 104,
+    "LOD0": 3740,
+    "LOD1": 1956
+   },
+   "min": [
+    -3.55,
+    -0.68,
+    -3.59
+   ],
+   "max": [
+    6.25,
+    7.2,
+    3.52
+   ]
+  },
+  "watchtower": {
+   "file": "models/watchtower.glb",
+   "v": "95c6e8c6",
+   "bytes": 152804,
+   "tris": {
+    "COL": 104,
+    "LOD0": 4300,
+    "LOD1": 2516
+   },
+   "min": [
+    -3.95,
+    -0.64,
+    -4
+   ],
+   "max": [
+    14.02,
+    13.1,
+    3.91
+   ]
+  },
+  "wisteria": {
+   "file": "models/wisteria.glb",
+   "v": "778a7441",
+   "bytes": 7700,
+   "tris": {
+    "LOD0": 88,
+    "LOD1": 32
+   },
+   "min": [
+    -1.23,
+    -1.25,
+    -1.27
+   ],
+   "max": [
+    1.45,
+    1.51,
+    1.31
+   ]
+  }
+ },
+ "textures": {
+  "banner": 60944,
+  "bark_c": 1100178,
+  "bark_n": 956068,
+  "bark_orm": 530334,
+  "canopy_c": 330234,
+  "canopy_n": 229406,
+  "cloth_c": 51406,
+  "cloth_n": 121968,
+  "cloth_orm": 10268,
+  "cloud": 90992,
+  "darkwood_c": 126712,
+  "darkwood_n": 109850,
+  "darkwood_orm": 40176,
+  "forest_c": 286532,
+  "forest_n": 554646,
+  "forest_orm": 210412,
+  "glass": 149256,
+  "gold_c": 1142,
+  "gold_n": 546,
+  "gold_orm": 1536,
+  "inlay": 112324,
+  "innerbark_c": 333046,
+  "innerbark_n": 256934,
+  "innerbark_orm": 153982,
+  "ivy": 295068,
+  "leaves": 910954,
+  "litter_c": 282436,
+  "litter_n": 562636,
+  "litter_orm": 226320,
+  "moss_c": 293802,
+  "moss_n": 646026,
+  "moss_orm": 462464,
+  "mossrock_c": 337408,
+  "mossrock_n": 297060,
+  "mossrock_orm": 159208,
+  "noise": 49700,
+  "planks_c": 222724,
+  "planks_n": 39798,
+  "planks_orm": 17996,
+  "plants": 754190,
+  "rock_c": 234926,
+  "rock_n": 380884,
+  "rock_orm": 94234,
+  "rockscan0_c": 236146,
+  "rockscan0_n": 200026,
+  "rockscan1_c": 313002,
+  "rockscan1_n": 111032,
+  "rockscan2_c": 295506,
+  "rockscan2_n": 204258,
+  "shingle_c": 75548,
+  "shingle_n": 291576,
+  "shingle_orm": 15976,
+  "sky": 85460,
+  "soil_c": 444802,
+  "soil_n": 580674,
+  "soil_orm": 183772,
+  "stone_c": 336528,
+  "stone_n": 25484,
+  "stone_orm": 132100,
+  "water_fx": 139228,
+  "water_n": 74686,
+  "wood_c": 114146,
+  "wood_n": 191900,
+  "wood_orm": 123388
+ }
+}

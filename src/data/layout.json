@@ -1,0 +1,78 @@
+{
+  "version": "v5-kompak",
+  "note": "Koordinat kanonis: x timur, y utara, z elevasi (meter). Three.js: (x, z, -y).",
+  "half": 800,
+  "chunk": 200,
+  "grid": 2,
+  "characterHeight": 1.7,
+  "trunk": {
+    "groundZ": 100,
+    "profile": [[60, 150], [100, 135], [160, 118], [280, 102], [410, 92], [530, 84], [800, 66], [1040, 50], [1200, 34], [1350, 18], [1450, 4]],
+    "wall": [[100, 22], [280, 16], [530, 14], [800, 12], [1075, 11]],
+    "hollowTop": 1085,
+    "entrances": [
+      { "id": "barat-daya", "angle": 214.4 },
+      { "id": "tenggara", "angle": 327.0 },
+      { "id": "barat-laut", "angle": 143.1 }
+    ],
+    "entranceWidth": 17,
+    "entranceHeight": 24
+  },
+  "spiral": { "slope": 0.2, "width": 4.4, "inset": 3.4, "phase": 60 },
+  "lift": { "offset": 6.2, "radius": 2.5, "opening": 13 },
+  "levels": [
+    { "id": "dahan-280", "z": 280, "name": "Dahan Embun", "kind": "village", "branchLen": 215, "branchR": 11.5 },
+    { "id": "aula-410", "z": 410, "name": "Aula Kelahiran", "kind": "hall", "branchLen": 0, "branchR": 0 },
+    { "id": "dahan-530", "z": 530, "name": "Dahan Senandung", "kind": "village", "branchLen": 200, "branchR": 10 },
+    { "id": "dahan-800", "z": 800, "name": "Dahan Awan", "kind": "village", "branchLen": 180, "branchR": 8.5 },
+    { "id": "dahan-1040", "z": 1040, "name": "Dahan Mahkota", "kind": "village", "branchLen": 150, "branchR": 7 }
+  ],
+  "housesPerBranch": 5,
+  "areas": [
+    { "id": "gerbang", "name": "Pintu Hutan", "x": 0, "y": -700, "r": 24, "clear": 39, "hint": "Gerbang istana menuju pasar akar" },
+    { "id": "arena", "name": "Arena Hutan", "x": -470, "y": -250, "r": 44, "hint": "Lapangan latihan di bawah lengkung akar" },
+    { "id": "pasar", "name": "Pasar Akar", "x": -190, "y": -130, "r": 36, "hint": "Kios kayu di sela akar besar" },
+    { "id": "batang", "name": "Batang Yggdrasil", "x": 0, "y": 0, "r": 118, "hint": "Dua jalur spiral dan lift akar menuju dahan" },
+    { "id": "portal", "name": "Portal Kayu", "x": 200, "y": -130, "r": 24, "hint": "Portal di dalam menara akar hidup" },
+    { "id": "dark-elf", "name": "Pintu Dark Elf", "x": -160, "y": 120, "r": 20, "hint": "Tangga turun ke ruang bawah akar" },
+    { "id": "paviliun", "name": "Paviliun Sungai", "x": 380, "y": 100, "r": 18, "hint": "Tempat melihat air dan akses jembatan" },
+    { "id": "air-terjun", "name": "Air Terjun", "x": 540, "y": 440, "r": 60, "hint": "Mata air timur laut jatuh ke kolam" }
+  ],
+  "gate": { "portal": [-17.6, -706], "portalYaw": -32, "guild": [13.6, -712.6], "guildYaw": 150, "guildDepth": 11 },
+  "darkElf": { "shaft": [-160, 120], "shaftR": 9, "hall": [-262, 196], "hallR": 44, "floorZ": 30, "ceilZ": 54 },
+  "river": {
+    "nodes": [
+      [730, 740, 168, 7], [700, 690, 164, 8], [655, 625, 156, 10], [600, 540, 147, 13], [556, 465, 141, 15], [541, 441.5, 140, 16],
+      [539, 438.5, 100, 18], [519, 407, 100, 40], [492, 350, 99.3, 22], [462, 262, 97.5, 17], [442, 170, 95.6, 17], [434, 80, 94, 17],
+      [452, -40, 91, 18], [486, -170, 87, 19], [492, -290, 83.5, 19], [462, -420, 78.5, 20], [470, -560, 72, 20], [448, -690, 64, 21], [430, -812, 55, 22]
+    ],
+    "lip": [540, 440],
+    "poolR": 44
+  },
+  "paths": [
+    { "id": "utama", "w": 4.2, "pts": [[0, -800], [0, -700], [-26, -600], [18, -490], [-22, -380], [-92, -280], [-160, -196], [-190, -130]] },
+    { "id": "pasar-batang", "w": 4.6, "pts": [[-190, -130], [-160, -110], [-124, -85], [-88, -60]] },
+    { "id": "pasar-arena", "w": 3.4, "pts": [[-190, -130], [-285, -152], [-385, -205], [-470, -250]] },
+    { "id": "batang-portal", "w": 3.8, "pts": [[88, -57], [126, -82], [165, -108], [200, -130]] },
+    { "id": "portal-paviliun", "w": 3.4, "pts": [[200, -130], [262, -92], [318, -10], [342, 60], [380, 100]] },
+    { "id": "paviliun-air", "w": 3.2, "pts": [[380, 100], [394, 180], [420, 270], [444, 345], [470, 396]] },
+    { "id": "jembatan", "w": 3.2, "pts": [[380, 100], [404, 84], [470, 76], [540, 60]], "bridge": [[407, 84], [462, 77]] },
+    { "id": "batang-darkelf", "w": 3.4, "pts": [[-84, 63], [-118, 88], [-146, 109], [-160, 120]] },
+    { "id": "naik-tebing", "w": 2.8, "pts": [[470, 396], [418, 402], [372, 452], [382, 530], [440, 575], [505, 540], [522, 478]] },
+    { "id": "lingkar-timur", "w": 2.8, "pts": [[540, 60], [622, -20], [662, -170], [640, -330], [578, -470], [506, -556], [434, -566], [310, -618], [160, -690], [0, -700]], "bridge": [[498, -558], [440, -565]] },
+    { "id": "lingkar-barat", "w": 2.8, "pts": [[-26, -600], [-190, -640], [-360, -600], [-520, -500], [-560, -370], [-470, -250]] },
+    { "id": "lingkar-utara", "w": 2.8, "pts": [[-470, -250], [-590, -130], [-640, 60], [-590, 260], [-450, 420], [-260, 520], [-60, 590], [150, 570], [290, 510], [372, 452]] },
+    { "id": "utara-darkelf", "w": 2.6, "pts": [[-160, 120], [-205, 235], [-235, 370], [-260, 520]] },
+    { "id": "mata-air", "w": 2.4, "pts": [[505, 540], [560, 610], [625, 690], [700, 752]] }
+  ],
+  "outposts": [
+    { "id": "pos-timur", "name": "Pos Pengintai Timur", "x": 643, "y": -165 },
+    { "id": "pos-barat", "name": "Pos Pengintai Barat", "x": -619, "y": 62 },
+    { "id": "pos-utara", "name": "Pos Pengintai Utara", "x": -58, "y": 613 },
+    { "id": "pos-selatan", "name": "Pos Pengintai Selatan", "x": -372, "y": -614 },
+    { "id": "mata-air", "name": "Mata Air", "x": 706, "y": 752 }
+  ],
+  "rootAngles": [4, 24, 47, 70, 94, 117, 166, 189, 239, 262, 284, 304, 349],
+  "spawn": { "x": 0, "y": -735, "yaw": 0 },
+  "vista": { "x": -950, "y": -3900, "z": 235 }
+}
