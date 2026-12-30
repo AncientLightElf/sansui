@@ -154,6 +154,7 @@ export class Game {
     if (!at) this.hud.announce('Kerajaan Elf', 'Kamu terbangun di tepi hutan, di bawah tajuk Yggdrasil.');
   }
   private enter() {
+    this.view.lens();
     this.avatar.root.visible = true;
     this.hud.root.hidden = false;
     this.state = 'main';

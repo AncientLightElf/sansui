@@ -45,12 +45,16 @@ export class View {
   resize() {
     const w = innerWidth, h = innerHeight;
     this.camera.aspect = w / h;
-    // Layar potret mempersempit pandangan mendatar, jadi FOV vertikal dibuka.
-    this.camera.fov = w < h ? 72 : 56;
-    this.camera.updateProjectionMatrix();
+    this.lens();
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, this.q.pixelRatio) * this.scale);
     this.renderer.setSize(w, h, false);
     this.composer?.setSize(w, h);
+  }
+  /** FOV permainan; layar judul memakai lensanya sendiri. */
+  lens() {
+    // Layar potret mempersempit pandangan mendatar, jadi FOV vertikal dibuka.
+    this.camera.fov = innerWidth < innerHeight ? 72 : 56;
+    this.camera.updateProjectionMatrix();
   }
   setScale(s: number) { if (Math.abs(s - this.scale) > 0.01) { this.scale = s; this.resize(); } }
 

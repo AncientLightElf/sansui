@@ -19,8 +19,10 @@ export const settings: Settings = read<Settings>(K, {
 const fresh = (): Progress => ({ discovered: [], objective: 0, at: null, seenHints: false });
 export const progress: Progress = read<Progress>(P, fresh());
 export const saveSettings = () => write(K, settings);
-export const saveProgress = () => write(P, progress);
-export const resetProgress = () => { Object.assign(progress, fresh()); saveProgress(); };
+let wiped = false;
+export const saveProgress = () => { if (!wiped) write(P, progress); };
+/** Hapus perjalanan lalu kunci penyimpanan sampai halaman dimuat ulang, agar `pagehide` tidak menulis posisi lama. */
+export const resetProgress = () => { write(P, fresh()); wiped = true; };
 
 /** Penyimpanan berkas karakter milik pengguna di perangkat ini saja. */
 const db = () => new Promise<IDBDatabase>((ok, no) => {
