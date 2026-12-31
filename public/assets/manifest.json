@@ -623,8 +623,8 @@
   },
   "broad": {
    "file": "models/broad.glb",
-   "v": "0092dc08",
-   "bytes": 6544,
+   "v": "ded557f2",
+   "bytes": 6580,
    "tris": {
     "LOD0": 64,
     "LOD1": 20
@@ -642,8 +642,8 @@
   },
   "bush": {
    "file": "models/bush.glb",
-   "v": "ec933385",
-   "bytes": 6680,
+   "v": "82abc853",
+   "bytes": 6720,
    "tris": {
     "LOD0": 52,
     "LOD1": 18
@@ -717,8 +717,8 @@
   },
   "fern": {
    "file": "models/fern.glb",
-   "v": "d2ff8aae",
-   "bytes": 6980,
+   "v": "b0385638",
+   "bytes": 7016,
    "tris": {
     "LOD0": 90,
     "LOD1": 20
@@ -736,8 +736,8 @@
   },
   "flower_violet": {
    "file": "models/flower_violet.glb",
-   "v": "f08732f6",
-   "bytes": 6928,
+   "v": "e6e661dd",
+   "bytes": 6968,
    "tris": {
     "LOD0": 48,
     "LOD1": 36
@@ -755,8 +755,8 @@
   },
   "flower_white": {
    "file": "models/flower_white.glb",
-   "v": "c5b6f180",
-   "bytes": 6924,
+   "v": "2638f492",
+   "bytes": 6960,
    "tris": {
     "LOD0": 48,
     "LOD1": 36
@@ -794,8 +794,8 @@
   },
   "grass": {
    "file": "models/grass.glb",
-   "v": "64f86e86",
-   "bytes": 5076,
+   "v": "2e2fb359",
+   "bytes": 5116,
    "tris": {
     "LOD0": 6,
     "LOD1": 4
@@ -912,8 +912,8 @@
   },
   "ivy": {
    "file": "models/ivy.glb",
-   "v": "ddd2a620",
-   "bytes": 5988,
+   "v": "bd77b0b0",
+   "bytes": 6024,
    "tris": {
     "LOD0": 120,
     "LOD1": 8
@@ -1140,8 +1140,8 @@
   },
   "planter_a": {
    "file": "models/planter_a.glb",
-   "v": "b120ed34",
-   "bytes": 40788,
+   "v": "f5c322d0",
+   "bytes": 40820,
    "tris": {
     "COL": 40,
     "LOD0": 1348,
@@ -1160,8 +1160,8 @@
   },
   "planter_b": {
    "file": "models/planter_b.glb",
-   "v": "e04ceb85",
-   "bytes": 28328,
+   "v": "8eaef163",
+   "bytes": 28364,
    "tris": {
     "COL": 40,
     "LOD0": 884,
@@ -1199,8 +1199,8 @@
   },
   "puff": {
    "file": "models/puff.glb",
-   "v": "0c68d4d7",
-   "bytes": 52804,
+   "v": "e5dada85",
+   "bytes": 52840,
    "tris": {
     "LOD0": 2196,
     "LOD1": 434
@@ -1335,8 +1335,8 @@
   },
   "spray": {
    "file": "models/spray.glb",
-   "v": "b4924257",
-   "bytes": 7908,
+   "v": "f00cfbae",
+   "bytes": 7940,
    "tris": {
     "LOD0": 88,
     "LOD1": 28
@@ -2027,99 +2027,346 @@
     55.24
    ]
   },
-  "tree_0": {
-   "file": "models/tree_0.glb",
-   "v": "705d1a40",
-   "bytes": 60752,
+  "tree_ash_0": {
+   "file": "models/tree_ash_0.glb",
+   "v": "5b554afa",
+   "bytes": 194424,
    "tris": {
-    "LOD0": 2430,
-    "LOD1": 520
+    "LOD0": 5638,
+    "LOD1": 1428
    },
    "min": [
-    -8.86,
-    -0.82,
-    -8.94
+    -10.56,
+    -0.7,
+    -11.89
    ],
    "max": [
-    7.62,
-    18.87,
-    7.84
+    10.17,
+    22.41,
+    9.63
    ]
   },
-  "tree_1": {
-   "file": "models/tree_1.glb",
-   "v": "6532dc4a",
-   "bytes": 65616,
+  "tree_ash_1": {
+   "file": "models/tree_ash_1.glb",
+   "v": "e13c2769",
+   "bytes": 194956,
    "tris": {
-    "LOD0": 2751,
-    "LOD1": 574
+    "LOD0": 5638,
+    "LOD1": 1428
    },
    "min": [
-    -7.05,
-    -0.85,
-    -6.81
+    -8.5,
+    -0.7,
+    -9.32
    ],
    "max": [
-    6.98,
-    23.04,
-    8.68
+    8.96,
+    20.2,
+    6.05
    ]
   },
-  "tree_2": {
-   "file": "models/tree_2.glb",
-   "v": "ed16e225",
-   "bytes": 48956,
+  "tree_bush_0": {
+   "file": "models/tree_bush_0.glb",
+   "v": "1ae73a45",
+   "bytes": 103296,
    "tris": {
-    "LOD0": 1985,
-    "LOD1": 414
+    "LOD0": 2502,
+    "LOD1": 856
    },
    "min": [
-    -6.39,
-    -0.83,
-    -5.68
+    -1.51,
+    -0.7,
+    -2.05
    ],
    "max": [
-    5.91,
-    14.36,
-    7.31
+    1.71,
+    2.62,
+    1.68
    ]
   },
-  "tree_3": {
-   "file": "models/tree_3.glb",
-   "v": "0c54cfef",
-   "bytes": 20988,
+  "tree_bush_1": {
+   "file": "models/tree_bush_1.glb",
+   "v": "1fcdb76d",
+   "bytes": 42512,
    "tris": {
-    "LOD0": 516,
-    "LOD1": 108
+    "LOD0": 1070,
+    "LOD1": 326
    },
    "min": [
-    -8.96,
-    -0.51,
-    -8.67
+    -1.31,
+    -0.7,
+    -1.32
    ],
    "max": [
-    8.66,
-    24.65,
-    8.75
+    1.3,
+    2.38,
+    1.4
    ]
   },
-  "tree_4": {
-   "file": "models/tree_4.glb",
-   "v": "f21a892d",
-   "bytes": 119400,
+  "tree_fir_0": {
+   "file": "models/tree_fir_0.glb",
+   "v": "fccd5d3f",
+   "bytes": 183256,
    "tris": {
-    "LOD0": 4904,
-    "LOD1": 1224
+    "LOD0": 5880,
+    "LOD1": 804
    },
    "min": [
-    -17.53,
-    -0.95,
-    -16.44
+    -8.48,
+    -2.11,
+    -8.81
    ],
    "max": [
-    16.65,
-    37.94,
-    20.48
+    7.8,
+    24.52,
+    8.74
+   ]
+  },
+  "tree_fir_1": {
+   "file": "models/tree_fir_1.glb",
+   "v": "bae74013",
+   "bytes": 200940,
+   "tris": {
+    "LOD0": 6488,
+    "LOD1": 870
+   },
+   "min": [
+    -9.26,
+    -1.42,
+    -9.84
+   ],
+   "max": [
+    8.73,
+    29.79,
+    9.43
+   ]
+  },
+  "tree_fir_2": {
+   "file": "models/tree_fir_2.glb",
+   "v": "7506997d",
+   "bytes": 160480,
+   "tris": {
+    "LOD0": 5120,
+    "LOD1": 702
+   },
+   "min": [
+    -6.07,
+    -0.7,
+    -7.22
+   ],
+   "max": [
+    6.38,
+    18.37,
+    6.74
+   ]
+  },
+  "tree_giant_0": {
+   "file": "models/tree_giant_0.glb",
+   "v": "69c4971f",
+   "bytes": 373160,
+   "tris": {
+    "LOD0": 11912,
+    "LOD1": 2960
+   },
+   "min": [
+    -17.85,
+    -0.7,
+    -18.95
+   ],
+   "max": [
+    20.12,
+    36.22,
+    21.39
+   ]
+  },
+  "tree_giant_1": {
+   "file": "models/tree_giant_1.glb",
+   "v": "977403ab",
+   "bytes": 373120,
+   "tris": {
+    "LOD0": 11912,
+    "LOD1": 2960
+   },
+   "min": [
+    -18.6,
+    -1.39,
+    -21.36
+   ],
+   "max": [
+    18.67,
+    31.35,
+    16.29
+   ]
+  },
+  "tree_maple_0": {
+   "file": "models/tree_maple_0.glb",
+   "v": "b957bccd",
+   "bytes": 216456,
+   "tris": {
+    "LOD0": 6182,
+    "LOD1": 1570
+   },
+   "min": [
+    -7.35,
+    -0.7,
+    -7.77
+   ],
+   "max": [
+    8.38,
+    15.98,
+    7.76
+   ]
+  },
+  "tree_maple_1": {
+   "file": "models/tree_maple_1.glb",
+   "v": "1b89182f",
+   "bytes": 240196,
+   "tris": {
+    "LOD0": 6834,
+    "LOD1": 1788
+   },
+   "min": [
+    -7.73,
+    -0.7,
+    -8.92
+   ],
+   "max": [
+    8.88,
+    18.53,
+    9.93
+   ]
+  },
+  "tree_maple_2": {
+   "file": "models/tree_maple_2.glb",
+   "v": "81267079",
+   "bytes": 215896,
+   "tris": {
+    "LOD0": 6164,
+    "LOD1": 1570
+   },
+   "min": [
+    -7.84,
+    -0.7,
+    -8.58
+   ],
+   "max": [
+    6.87,
+    13.71,
+    8.05
+   ]
+  },
+  "tree_oak_0": {
+   "file": "models/tree_oak_0.glb",
+   "v": "4455e754",
+   "bytes": 220852,
+   "tris": {
+    "LOD0": 6224,
+    "LOD1": 1606
+   },
+   "min": [
+    -10.75,
+    -0.87,
+    -10.39
+   ],
+   "max": [
+    9.41,
+    19.15,
+    11.28
+   ]
+  },
+  "tree_oak_1": {
+   "file": "models/tree_oak_1.glb",
+   "v": "3bc5bd59",
+   "bytes": 247448,
+   "tris": {
+    "LOD0": 6956,
+    "LOD1": 1816
+   },
+   "min": [
+    -11.23,
+    -0.7,
+    -11.94
+   ],
+   "max": [
+    10.42,
+    22.36,
+    11.67
+   ]
+  },
+  "tree_oak_2": {
+   "file": "models/tree_oak_2.glb",
+   "v": "e821cfe0",
+   "bytes": 220240,
+   "tris": {
+    "LOD0": 6224,
+    "LOD1": 1606
+   },
+   "min": [
+    -9.68,
+    -0.7,
+    -8.95
+   ],
+   "max": [
+    8.26,
+    16.34,
+    7.74
+   ]
+  },
+  "tree_pine_0": {
+   "file": "models/tree_pine_0.glb",
+   "v": "3d68c305",
+   "bytes": 146172,
+   "tris": {
+    "LOD0": 4984,
+    "LOD1": 640
+   },
+   "min": [
+    -6.91,
+    -0.7,
+    -7.62
+   ],
+   "max": [
+    7.42,
+    24.74,
+    5.82
+   ]
+  },
+  "tree_pine_1": {
+   "file": "models/tree_pine_1.glb",
+   "v": "0de466ee",
+   "bytes": 127212,
+   "tris": {
+    "LOD0": 4336,
+    "LOD1": 564
+   },
+   "min": [
+    -8.08,
+    -0.7,
+    -5.51
+   ],
+   "max": [
+    7.31,
+    28.85,
+    6.98
+   ]
+  },
+  "tree_pine_2": {
+   "file": "models/tree_pine_2.glb",
+   "v": "26262dfd",
+   "bytes": 146344,
+   "tris": {
+    "LOD0": 4984,
+    "LOD1": 640
+   },
+   "min": [
+    -5.6,
+    -0.7,
+    -7.12
+   ],
+   "max": [
+    7.74,
+    20.76,
+    7.49
    ]
   },
   "watch_hut": {
@@ -2164,8 +2411,8 @@
   },
   "wisteria": {
    "file": "models/wisteria.glb",
-   "v": "778a7441",
-   "bytes": 7700,
+   "v": "f65fd755",
+   "bytes": 7736,
    "tris": {
     "LOD0": 88,
     "LOD1": 32
@@ -2196,6 +2443,8 @@
   "darkwood_c": 126712,
   "darkwood_n": 109850,
   "darkwood_orm": 40176,
+  "foliage_c": 594650,
+  "foliage_n": 96920,
   "forest_c": 286532,
   "forest_n": 554646,
   "forest_orm": 210412,
@@ -2219,6 +2468,9 @@
   "mossrock_n": 297060,
   "mossrock_orm": 159208,
   "noise": 49700,
+  "pinebark_c": 276424,
+  "pinebark_n": 182968,
+  "pinebark_orm": 119116,
   "planks_c": 222724,
   "planks_n": 39798,
   "planks_orm": 17996,
@@ -2242,6 +2494,9 @@
   "stone_c": 336528,
   "stone_n": 25484,
   "stone_orm": 132100,
+  "turf_c": 398036,
+  "turf_n": 660020,
+  "turf_orm": 266052,
   "water_fx": 139228,
   "water_n": 74686,
   "wood_c": 114146,

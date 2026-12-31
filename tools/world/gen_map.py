@@ -19,9 +19,11 @@ for pad, col in ((5, (14, 36, 34, 150)), (1.5, (190, 214, 190, 120)), (0, (38, 1
 for i in range(0, len(r) - 8, 5):
     for o in (-.45, .1, .5): x0, y0 = r[i][0] + o * r[i][3], r[i][1]; x1, y1 = r[i + 4][0] + o * r[i + 4][3], r[i + 4][1]; d.line([pt(x0, y0), pt(x1, y1)], fill=(150, 214, 212, 60), width=3)
 tr = np.fromfile(f'{ROOT}/public/world/trees.bin', np.dtype([('x', '<i2'), ('y', '<i2'), ('s', 'u1'), ('r', 'u1'), ('t', 'u1'), ('v', 'u1')])); o = np.argsort(-tr['y'].astype(int)); rng = np.random.default_rng(4)
+TREE = json.load(open(f'{ROOT}/src/data/trees.json'))
 for i in o:
-    x, y = pt(tr['x'][i] / 40, tr['y'][i] / 40); s = tr['s'][i] / 50 * (4.2 if tr['t'][i] == 4 else 2.7) * a * 1.25; v = tr['v'][i] / 255; c = np.array([44, 84, 42]) * (1 - v) + np.array([92, 122, 54]) * v
-    if tr['t'][i] == 3: c = np.array([30, 72, 52]); d.polygon([(x - s * .8, y + s * .7), (x + s * .8, y + s * .7), (x, y - s * 1.5)], fill=(16, 38, 28, 150)); d.polygon([(x - s * .62, y + s * .5), (x + s * .62, y + s * .5), (x, y - s * 1.3)], fill=tuple(int(q_) for q_ in c)); continue
+    t_ = TREE[tr['t'][i]]; con_ = 'pine' in t_['id'] or 'fir' in t_['id']; x, y = pt(tr['x'][i] / 40, tr['y'][i] / 40); s = tr['s'][i] / 50 * t_['w'] * (.62 if con_ else .72) * a; v = tr['v'][i] / 255; c = np.array([44, 84, 42]) * (1 - v) + np.array([92, 122, 54]) * v
+    if 'maple' in t_['id']: c = c * .7 + np.array([150, 128, 52]) * .3
+    if con_: c = np.array([30, 72, 52]); d.polygon([(x - s * .8, y + s * .7), (x + s * .8, y + s * .7), (x, y - s * 1.5)], fill=(16, 38, 28, 150)); d.polygon([(x - s * .62, y + s * .5), (x + s * .62, y + s * .5), (x, y - s * 1.3)], fill=tuple(int(q_) for q_ in c)); continue
     d.ellipse([x - s, y - s * .75, x + s * 1.1, y + s * 1.05], fill=(12, 32, 24, 150)); d.ellipse([x - s, y - s, x + s, y + s * .85], fill=tuple(int(q_) for q_ in c)); d.ellipse([x - s * .7, y - s * .85, x + s * .25, y + s * .1], fill=tuple(int(min(255, q_ * 1.32 + 6)) for q_ in c) + (190,))
 for w_, col in ((3.4, (26, 34, 24, 170)), (1.6, (120, 96, 60, 255)), (0, (226, 205, 158, 255))):
     for p in W['paths']: stroke(p['pts'], p['w'] * 1.15 + w_, col)

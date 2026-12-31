@@ -1,4 +1,4 @@
-import { ACESFilmicToneMapping, HalfFloatType, NoToneMapping, PCFShadowMap, PerspectiveCamera, SRGBColorSpace, WebGLRenderer, type Scene } from 'three';
+import { ACESFilmicToneMapping, Color, HalfFloatType, NoToneMapping, PCFShadowMap, PerspectiveCamera, SRGBColorSpace, WebGLRenderer, type Scene } from 'three';
 import { BloomEffect, BrightnessContrastEffect, EffectComposer, EffectPass, HueSaturationEffect, RenderPass, SMAAEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect } from 'postprocessing';
 import { N8AOPostPass } from 'n8ao';
 import type { Quality } from '../quality/quality';
@@ -24,11 +24,11 @@ export class View {
     r.toneMappingExposure = 1.12;
     if (!post) { r.toneMapping = ACESFilmicToneMapping; this.scene = scene; return; }
     r.toneMapping = NoToneMapping;
-    const c = new EffectComposer(r, { frameBufferType: HalfFloatType, multisampling: 0 });
+    const c = new EffectComposer(r, { frameBufferType: HalfFloatType, multisampling: Math.min(q.msaa, r.capabilities.maxSamples) });
     c.addPass(new RenderPass(scene, camera));
     if (q.ao) {
       const ao = new N8AOPostPass(scene, camera, 1, 1);
-      Object.assign(ao.configuration, { aoRadius: 2.2, distanceFalloff: 1, intensity: 2.4, halfRes: true, gammaCorrection: false, transparencyAware: false });
+      Object.assign(ao.configuration, { aoRadius: 1.8, distanceFalloff: 0.6, intensity: 2.2, halfRes: true, colorMultiply: true, color: new Color(0.3, 0.34, 0.42), gammaCorrection: false, transparencyAware: false });
       ao.setQualityMode('Medium');
       c.addPass(ao);
     }

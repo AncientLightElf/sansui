@@ -35,7 +35,7 @@ void main(){ vec3 c=a.xyz; vec3 v=cameraPosition-c; float d=length(v); vec3 s=no
  vA=b.y*smoothstep(5.,16.,d)*(1.-smoothstep(70.,150.,d)); if(vA<=0.){ gl_Position=vec4(2.,2.,2.,1.); return; } gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
     fragmentShader: `uniform vec3 uSun; uniform float uTime, uCamUnder; uniform sampler2D uNoise; varying vec2 vUv; varying float vA, vS;
 void main(){ float e=1.-abs(vUv.x); e*=e; float n=texture2D(uNoise,vec2(vUv.x*.11+vS*.37,uTime*.006+vS)).r; float n2=texture2D(uNoise,vec2(vUv.x*.03+vS,vUv.y*.35-uTime*.012)).g; float l=smoothstep(0.,.18,vUv.y)*smoothstep(1.,.45,vUv.y);
- gl_FragColor=vec4(uSun*vec3(1.,.93,.74),e*l*vA*(.4+n)*(.5+n2)*.030*(1.-uCamUnder));
+ gl_FragColor=vec4(uSun*vec3(1.,.93,.74),e*l*vA*(.4+n)*(.5+n2)*.013*(1.-uCamUnder));
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`,

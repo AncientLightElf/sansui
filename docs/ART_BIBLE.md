@@ -5,12 +5,13 @@ Arah: hutan purba yang hidup dan dihuni, bukan kota di atas hutan. Hijau dominan
 | Peran | Warna |
 | --- | --- |
 | Tajuk dan lumut | hijau zaitun sampai hijau tua, tidak neon |
+| Rumput | hijau zaitun, bergeser ke jerami di area kering; tanah memakai fungsi warna yang sama (`MEADOW` di `shading.ts`) |
 | Kayu dan kulit pohon | cokelat hangat dengan lumut di sisi atas |
 | Emas elf | `#C9B27A`, dipakai hemat |
 | Cahaya lentera | jingga hangat; ungu hanya untuk Dark Elf |
 | Portal | biru kehijauan, hanya untuk portal dan kaca jendela elf |
 
-Cahaya: matahari barat daya, 47° di atas cakrawala, berkas menembus tajuk. Bagian dalam batang hangat dari lentera dan getah. Bawah akar ungu redup, bentuk pilar tetap terbaca.
+Cahaya: matahari sore barat daya, 31° di atas cakrawala, hangat (`1,0 0,81 0,57`) dengan ambient langit kebiruan, kabut lembah menebal di bawah, berkas menembus tajuk. Bayangan dua cascade, SSAO di preset Tinggi ke atas, tone mapping ACES. Bagian dalam batang hangat dari lentera dan getah. Bawah akar ungu redup, bentuk pilar tetap terbaca.
 
 Antarmuka: garis batang dengan simpul belah ketupat dipakai di menu judul, layar muat, penunjuk elevasi, dan pemilih lantai peta. Huruf Marcellus untuk judul, Alegreya Sans untuk isi.
 

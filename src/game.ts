@@ -44,6 +44,7 @@ export class Game {
   private monitor!: Monitor;
   private offer: Offer | null = null;
   private here: Place | null = null;
+  private readonly dir = new Vector3();
   private known = new Set(progress.discovered);
   private time = 0;
   private last = 0;
@@ -284,7 +285,7 @@ export class Game {
       this.avatar.root.position.copy(p.pos);
       this.avatar.root.rotation.y = p.yaw;
       this.avatar.update(this.state === 'main' ? dt : 0, p.motion, p.speed, this.camera.dist);
-      w.update(dt, this.time, cam.position, p.pos);
+      w.update(dt, this.time, cam.position, p.pos, cam.getWorldDirection(this.dir));
       if ((this.slowT += dt) > 0.12 && this.state === 'main') {
         this.slowT = 0;
         this.offer = this.inter.find(p.pos);

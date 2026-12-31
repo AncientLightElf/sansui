@@ -441,15 +441,36 @@ def slope_at(xy): return map_coordinates(slope, [(xy[:, 1] + H) / G, (xy[:, 0] +
 def scatter(cell, keep, seed):
     r = np.random.default_rng(seed); n = int(2 * (H - 4) / cell); g_ = np.stack(np.meshgrid(np.arange(n), np.arange(n)), -1).reshape(-1, 2)
     xy = (g_ + r.uniform(.12, .88, g_.shape)) * cell - H + 4; return xy[r.random(len(xy)) < keep(xy)], r
-dens = fbm(N, 130, 4, 21); D = lambda xy: height(xy[:, 0], xy[:, 1], dens)
-big, r = scatter(44, lambda q: .62, 5); big = big[clear_mask(big, 4.5) & (slope_at(big) < .6)]
-tb = cKDTree(big)
-sml, r = scatter(6.1, lambda q: np.clip(.66 + .3 * D(q), .14, .95), 6)
-sml = sml[clear_mask(sml, .7) & (slope_at(sml) < 1.0)]; sml = sml[tb.query(sml)[0] > 8]
-con = height(sml[:, 0], sml[:, 1]); pc = np.clip((con - 118) / 45, .04, .45)
-u = r.random(len(sml)); typ = np.where(u < pc, 3, np.where(u < pc + (1 - pc) * .42, 0, np.where(u < pc + (1 - pc) * .74, 1, 2)))
-trees = np.vstack([np.c_[sml, r.uniform(.68, 1.3, len(sml)), typ], np.c_[big, r.uniform(.85, 1.25, len(big)), np.full(len(big), 4)]])
+TREE = json.load(open(os.path.join(ROOT, 'src/data/trees.json'))); IDX = {k: [i for i, t in enumerate(TREE) if k in t['id']] for k in ('pine', 'fir', 'oak', 'ash', 'maple', 'giant', 'bush')}; CW = np.array([t['w'] for t in TREE])
+dens = fbm(N, 170, 4, 21) * .8 + fbm(N, 52, 2, 22) * .55; dens /= dens.std(); 
+def D(xy):      # noise hutan, dirapatkan di sekeliling kawasan dan dilonggarkan di danau air terjun
+    d = height(xy[:, 0], xy[:, 1], dens)
+    for axx, ayy, arr in area_xyr: d = d + .95 * (1 - sm(np.hypot(xy[:, 0] - axx, xy[:, 1] - ayy) - arr, 12, 62))
+    return d - 1.5 * (1 - sm(np.hypot(xy[:, 0] - 500, xy[:, 1] - 408), 46, 92))
+NC, NM, NS = [fbm(N, w, 3, q) for w, q in ((120, 23), (62, 24), (48, 25))]; at = lambda q, a: height(q[:, 0], q[:, 1], a)
+def vary(kind, xy, r): l = np.array(IDX[kind]); return l[r.integers(0, len(l), len(xy))]
+big, r = scatter(47, lambda q: np.clip(.25 + .4 * D(q), .12, .72), 5); big = big[clear_mask(big, 4.5) & (slope_at(big) < .6)]
+bigt = vary('giant', big, r)
+# hutan berkelompok: kerapatan mengikuti noise, sisanya padang terbuka dengan pohon tunggal
+sml, r = scatter(5.4, lambda q: .035 + .93 * sm(D(q), -.62, .22), 6)
+sml = sml[clear_mask(sml, .9) & (slope_at(sml) < 1.05)]
+con = .85 * sm(at(sml, Z), 112, 150) + .75 * sm(slope_at(sml), .28, .7) + .34 * at(sml, NC); isc = con > .44; ism = ~isc & (at(sml, NM) > .92) & (r.random(len(sml)) < .86); fir = at(sml, NS) + .012 * (at(sml, Z) - 125) + r.normal(0, .35, len(sml)) > 0
+kind = np.where(isc, np.where(fir, 1, 0), np.where(ism, 4, np.where(at(sml, NS) + r.normal(0, .8, len(sml)) > .35, 3, 2)))
+typ = np.zeros(len(sml), int)
+for k_, n_ in enumerate(('pine', 'fir', 'oak', 'ash', 'maple')): typ[kind == k_] = vary(n_, sml[kind == k_], r)
+edge = 1 - sm(D(sml), -.35, .3); sc = np.clip(r.normal(1, .15, len(sml)), .66, 1.36) * (1 - .32 * edge * r.random(len(sml)))
+# jarak antarpohon mengikuti lebar tajuk; pohon besar menang
+trees = np.vstack([np.c_[big, r.uniform(.85, 1.2, len(big)), bigt], np.c_[sml, sc, typ]]); wd = CW[trees[:, 3].astype(int)] * trees[:, 2]; order = np.r_[np.arange(len(big)), len(big) + r.permutation(len(sml))]; trees, wd = trees[order], wd[order]
+pairs = cKDTree(trees[:, :2]).query_pairs(16, output_type='ndarray'); pairs = pairs[np.lexsort((pairs[:, 1], pairs[:, 0]))]; far_ = np.hypot(*(trees[pairs[:, 0], :2] - trees[pairs[:, 1], :2]).T); kc = np.where(np.isin(trees[:, 3], IDX['pine'] + IDX['fir']), .56, .50); close = pairs[far_ < (wd[pairs[:, 0]] * kc[pairs[:, 0]] + wd[pairs[:, 1]] * kc[pairs[:, 1]]) * .95]
+alive = np.ones(len(trees), bool)
+for a, b in close:
+    if alive[a]: alive[b] = False
+trees = trees[alive]
+# semak di tepi hutan
+bu, r = scatter(4.2, lambda q: .32 * sm(D(q), -.85, -.4) * (1 - sm(D(q), -.1, .4)), 31); bu = bu[clear_mask(bu, .5) & (slope_at(bu) < .8)]; bu = bu[cKDTree(trees[:, :2]).query(bu)[0] > 1.5]
+trees = np.vstack([trees, np.c_[bu, r.uniform(.6, 1.35, len(bu)), vary('bush', bu, r)]])
 trees = trees[~((np.abs(trees[:, 0] - 1.4) < 11) & (trees[:, 1] > -768) & (trees[:, 1] < -725))]          # jalan masuk: dahan tidak menutupi kamera
+CROWN = lambda t: np.pi * (CW[t[:, 3].astype(int)] * t[:, 2]) ** 2 * np.where(np.isin(t[:, 3], IDX['bush']), .4, .62)
 rk, r = scatter(13, lambda q: np.clip(.13 + .75 * (tree.query(q)[0] < 42) + .35 * (slope_at(q) > .5), 0, .92), 7)
 dr, ir = tree.query(rk); okr = clear_mask(rk, .4) | ((dr < riv[ir, 3] + 1) & (dr > riv[ir, 3] * .55) & (tpa.query(rk)[0] > 5) & (np.hypot(rk[:, 0] - 540, rk[:, 1] - 440) > 13)); rk = rk[okr]
 rtyp = r.integers(0, 3, len(rk)); rs = r.lognormal(.25, .5, len(rk)).clip(.6, 4.2)
@@ -472,9 +493,28 @@ gc = gl(-GT['guildDepth'] / 2, 0); pathw = np.maximum(pathw, .94 * (1 - sm(np.hy
 pathw = np.maximum(pathw, .75 * (1 - sm(np.hypot(mp[:, 0], mp[:, 1]), 112, 150)))
 dr, ir = tree.query(mp); wet = 1 - sm(dr - riv[ir, 3], -1, 7)
 rocky = sm(map_coordinates(slope, [(mp[:, 1] + H) / G, (mp[:, 0] + H) / G], order=1), .55, 1.1)
-tt = cKDTree(trees[:, :2]); td, _ = tt.query(mp); shade = 1 - sm(td, 1.5, 9)
+tt = cKDTree(trees[~np.isin(trees[:, 3], IDX['bush']), :2]); td, _ = tt.query(mp); shade = 1 - sm(td, 1.5, 9)
+# rumput: 0 di jalan, tebing, tepi air, bangunan, akar, dan bawah hutan lebat; tajuk dihitung dari jumlah tajuk yang menaungi
+crown = np.zeros((M, M)); np.add.at(crown, (np.clip(((trees[:, 1] + H) * M / (2 * H)).astype(int), 0, M - 1), np.clip(((trees[:, 0] + H) * M / (2 * H)).astype(int), 0, M - 1)), CROWN(trees)); crown = gaussian_filter(crown, 5.5).ravel()
+lawn = sm(pd_, .1, 1.7) * (1 - .97 * sm(rocky, .25, .75)) * sm(dr - riv[ir, 3], 1.2, 5) * (1 - .96 * sm(crown, .62, 1.15)) * sm(np.hypot(mp[:, 0], mp[:, 1]), 140, 158)
+for q_, (axx, ayy, arr) in enumerate(area_xyr[:4]): lawn *= sm(np.hypot(mp[:, 0] - axx, mp[:, 1] - ayy), *((0, 1) if axx == 0 and ayy == -700 else (arr * .74, arr * .92)))
+for axx, ayy, arr in area_xyr[4:]: lawn *= sm(np.hypot(mp[:, 0] - axx, mp[:, 1] - ayy), min(arr, 15) * .8, min(arr, 15) * 1.05)
+dk, ik = tpr.query(mp); lawn *= np.where(rp[ik, 4] - rp[ik, 3] < 2, sm(dk, rp[ik, 3] * .8, rp[ik, 3] + 1.2), 1)
+def carve(cx, cy, yw, u0, u1, v0, v1, soft=.8):
+    u = (mp[:, 0] - cx) * math.cos(yw) + (mp[:, 1] - cy) * math.sin(yw); v = -(mp[:, 0] - cx) * math.sin(yw) + (mp[:, 1] - cy) * math.cos(yw)
+    return sm(np.maximum(np.maximum(u0 - u, u - u1), np.maximum(v0 - v, v - v1)), 0, soft)
+gx_, gy_ = g0['x'], g0['y']
+lawn *= carve(*GT['guild'], gya, -GT['guildDepth'] - .6, 4, -7.4, 7.4) * carve(gx_ - 2.4, gy_, 0, -16, 16, 5, 21.5) * carve(gx_ - 2.4 - 20, gy_ + 13.6, -.3, -7, 7, -3.6, 3.6) * carve(gx_ - 2.4 + 20, gy_ + 13.6, .3, -7, 7, -3.6, 3.6)
+for cx, cy, r0 in [(gx_, gy_ - 4.5, 13.3), (*GT['portal'], 5.4), (gx_ - 29.6, gy_ + 15.8, 4), (gx_ + 24.8, gy_ + 15.8, 4)]: lawn *= sm(np.hypot(mp[:, 0] - cx, mp[:, 1] - cy), r0, r0 + .7)
+FOOT = [('stall', 3.), ('house', 6.), ('watch', 4.4), ('planter', 2.1), ('bench', .8)]
+for zone in P.values():
+    for k_, l_ in zone.items():
+        r0 = next((b for a, b in FOOT if k_.startswith(a)), 0)
+        for q in l_ if r0 else []:
+            if abs(q[2] - gz(q[0], q[1])) > 3: continue
+            i0, i1, j0, j1 = [int(np.clip((c + H) * M / (2 * H) + e, 0, M)) for c, e in ((q[0], -r0 - 2), (q[0], r0 + 3), (q[1], -r0 - 2), (q[1], r0 + 3))]; b = np.ix_(range(j0, j1), range(i0, i1)); w_ = lawn.reshape(M, M); w_[b] *= sm(np.hypot(MX[b] - q[0], MY[b] - q[1]), r0, r0 + .8)
 splat = (np.stack([pathw, rocky, wet, shade], 1).reshape(M, M, 4) * 255).astype(np.uint8)
-gp = grid_pts; cov = clear_mask(gp, -.9).astype(float) * (1 - sm(slope_at(gp), .7, 1.2))
+gp = grid_pts; cov = clear_mask(gp, 1.1).astype(float) * (1 - sm(slope_at(gp), .7, 1.2))
 cover = (gaussian_filter(cov.reshape(N, N), .7) * 255).astype(np.uint8)
 
 # lubang terrain untuk poros Dark Elf
@@ -483,7 +523,7 @@ os.makedirs(OUT, exist_ok=True)
 zmin, zmax = 40., 200.; q16 = np.round((Z - zmin) / (zmax - zmin) * 65535).clip(0, 65534).astype('<u2'); q16[hole] = 65535
 open(f'{OUT}/height.bin', 'wb').write(q16.tobytes()); open(f'{OUT}/cover.bin', 'wb').write(cover.tobytes())
 from PIL import Image
-Image.fromarray(np.flipud(splat[..., :3])).save(f'{OUT}/splat.webp', lossless=True); Image.fromarray(np.flipud(splat[..., 3])).save(f'{OUT}/shade.webp', quality=80)
+Image.fromarray(np.flipud(splat[..., :3])).save(f'{OUT}/splat.webp', lossless=True); Image.fromarray(np.flipud(splat[..., 3])).save(f'{OUT}/shade.webp', quality=80); Image.fromarray(np.flipud((lawn.reshape(M, M) * 255).astype(np.uint8))).save(f'{OUT}/lawn.webp', quality=82)
 tb_, to = pack(trees, 1); rb_, ro_ = pack(rocks, 2); open(f'{OUT}/trees.bin', 'wb').write(tb_); open(f'{OUT}/rocks.bin', 'wb').write(rb_)
 rd = lambda a, k=2: np.round(np.asarray(a, float), k).tolist()
 W = dict(version=L['version'], half=H, grid=G, n=N, zmin=zmin, zmax=zmax, areaZ={k: round(v, 2) for k, v in flat.items()},
@@ -494,6 +534,6 @@ W = dict(version=L['version'], half=H, grid=G, n=N, zmin=zmin, zmax=zmax, areaZ=
          trees=dict(count=len(trees), chunks=to), rocks=dict(count=len(rocks), chunks=ro_))
 json.dump(W, open(f'{OUT}/world.json', 'w'), separators=(',', ':')); json.dump(P, open(f'{OUT}/placements.json', 'w'), separators=(',', ':'))
 np.savez_compressed(os.path.join(ROOT, 'tools/world/cache.npz'), Z=Z, riverd=river_d, pathd=path_d, trees=trees, slope=slope, rocks=rocks)
-print('pohon', len(trees), 'besar', len(big), 'batu', len(rocks), 'rumah', len(houses), 'akar', len(roots), 'spiral m', [len(h['pts']) for h in helix])
+print('pohon', len(trees), {k: int(np.isin(trees[:, 3], v).sum()) for k, v in IDX.items()}, 'batu', len(rocks), 'rumah', len(houses), 'akar', len(roots), 'spiral m', [len(h['pts']) for h in helix])
 print('area z', W['areaZ']); print('modul', {m: sum(len(v.get(m, [])) for v in P.values()) for m in sorted({k for v in P.values() for k in v})})
 for p in paths: c = p['pts']; g = np.abs(np.diff(c[:, 2])) / 2; print(f"{p['id']:16s} {len(c)*2:5d} m  lereng maks {g.max():.2f}")

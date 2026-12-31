@@ -4,12 +4,13 @@ import { shared, SHADING_PARS } from './shading';
 import type { Materials } from './materials';
 import type { WorldData } from './data';
 import type { Quality } from '../quality/quality';
-import { layout } from './data';
+import { layout, TREES } from './data';
 import { fbm, mulberry } from '../core/math';
 
-const AZ = 6, EL = [0.06, 0.62, 1.25], TYPES = 5;
+const AZ = 6, EL = [0.06, 0.62, 1.25], TYPES = TREES.filter((t) => !t.bush).length, COLS = AZ * EL.length;
+const pickType = (re: RegExp) => TREES.flatMap((t, i) => (re.test(t.id) ? [i] : []));
 
-/** Atlas 6 arah x 3 ketinggian per jenis pohon, dirender sekali saat mulai. */
+/** Atlas 6 arah x 3 ketinggian per varian pohon (satu baris per varian), dirender sekali saat mulai. */
 export class Impostors {
   readonly group = new Group();
   private readonly mat: ShaderMaterial;
@@ -18,13 +19,13 @@ export class Impostors {
   tris = 0;
 
   constructor(private renderer: WebGLRenderer, models: Model[], lib: Materials, private q: Quality, sun: Color, sky: Color) {
-    const cell = q.preset === 'low' ? 128 : q.preset === 'medium' ? 160 : 224;
+    const cell = q.preset === 'low' ? 96 : q.preset === 'medium' ? 128 : 176;
     const [alb, nrm] = [0, 1].map((mode) => this.bake(models, lib, cell, mode));
     this.mat = new ShaderMaterial({
       uniforms: { ...shared, tA: { value: alb.texture }, tN: { value: nrm.texture }, uNear: { value: q.tree1 }, uSun: { value: sun }, uSky: { value: sky }, uHalf: { value: this.half }, uMid: { value: this.mid } },
       side: DoubleSide,
       vertexShader: /* glsl */ `
-attribute vec4 iPos; attribute vec4 iVar; uniform float uHalf[5], uMid[5]; uniform float uNear;
+attribute vec4 iPos; attribute vec4 iVar; uniform float uHalf[${TYPES}], uMid[${TYPES}]; uniform float uNear;
 varying vec2 vUv; varying vec3 vTerra; varying vec3 vTint; varying vec2 vRot; varying float vF;
 void main(){
   int t=int(iVar.x+.5); float s=iPos.w, h=uHalf[t]*s; vec3 c=iPos.xyz+vec3(0.,uMid[t]*s,0.); vec3 v=cameraPosition-c; float d=length(v); v/=d;
@@ -32,8 +33,8 @@ void main(){
   if(near<uNear-13.){ gl_Position=vec4(2.,2.,2.,1.); return; }
   float el=asin(clamp(v.y,-1.,1.)); float az=atan(-v.z,v.x)-iVar.y; float a=mod(floor(az/6.28318*6.+.5),6.); float e=el>.95?2.:(el>.33?1.:0.);
   vec3 r=normalize(cross(vec3(0.,1.,0.),v)), u=cross(v,r); vec2 q=position.xy;
-  vec3 p=c+(r*q.x+u*q.y)*h; vTerra=p; vUv=(vec2(a,float(t)*3.+e)+q*.5+.5)/vec2(6.,15.);
-  vTint=mix(vec3(.80,.94,.66),vec3(1.16,1.06,.80),iVar.z); vRot=vec2(cos(iVar.y),sin(iVar.y));
+  vec3 p=c+(r*q.x+u*q.y)*h; vTerra=p; vUv=(vec2(a+e*${AZ}.,float(t))+q*.496+.5)/vec2(${COLS}.,${TYPES}.);
+  float tb=.84+fract(iVar.z*97.)*.3; vTint=tb*vec3(.86+iVar.z*.3,.97+iVar.z*.06,.94-iVar.z*.2); vRot=vec2(cos(iVar.y),sin(iVar.y));
   gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
       fragmentShader: /* glsl */ `
 varying vec3 vTerra; ${SHADING_PARS.replace('varying vec3 vTerra;', '')}
@@ -52,7 +53,7 @@ void main(){
   }
 
   private bake(models: Model[], lib: Materials, cell: number, mode: number) {
-    const rt = new WebGLRenderTarget(cell * AZ, cell * EL.length * TYPES, { generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter, type: UnsignedByteType, depthBuffer: true });
+    const rt = new WebGLRenderTarget(cell * COLS, cell * TYPES, { generateMipmaps: true, minFilter: LinearMipmapLinearFilter, magFilter: LinearFilter, type: UnsignedByteType, depthBuffer: true });
     rt.texture.anisotropy = 2;
     const r = this.renderer, old = r.getRenderTarget(), cc = r.getClearColor(new Color()), ca = r.getClearAlpha(), auto = r.autoClear;
     r.setRenderTarget(rt);
@@ -65,9 +66,9 @@ void main(){
         const src = lib.get(p.mat), leaf = src.alphaTest > 0;
         const sm = new ShaderMaterial({
           side: DoubleSide,
-          uniforms: { map: { value: src.map }, uMode: { value: mode }, uCut: { value: leaf ? 0.35 : -1 } },
+          uniforms: { map: { value: src.map }, uCol: { value: src.color }, uMode: { value: mode }, uCut: { value: leaf ? 0.35 : -1 } },
           vertexShader: 'attribute vec4 color; varying vec2 vUv; varying vec3 vN, vC; void main(){ vUv=uv; vN=normal; vC=color.rgb; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-          fragmentShader: 'uniform sampler2D map; uniform int uMode; uniform float uCut; varying vec2 vUv; varying vec3 vN, vC; void main(){ vec4 t=texture2D(map,vUv); if(t.a<uCut) discard; gl_FragColor=uMode==0?vec4(t.rgb*vC,1.):vec4(normalize(vN)*.5+.5,1.); }',
+          fragmentShader: 'uniform sampler2D map; uniform vec3 uCol; uniform int uMode; uniform float uCut; varying vec2 vUv; varying vec3 vN, vC; void main(){ vec4 t=texture2D(map,vUv); if(t.a<uCut) discard; gl_FragColor=uMode==0?vec4(t.rgb*vC*uCol,1.):vec4(normalize(vN)*.5+.5,1.); }',
         });
         mats.push(sm);
         scene.add(new Mesh(p.geo, sm));
@@ -84,7 +85,7 @@ void main(){
           const az = (a / AZ) * Math.PI * 2;
           cam.position.set(Math.cos(az) * Math.cos(el), Math.sin(el), -Math.sin(az) * Math.cos(el)).multiplyScalar(h * 3).add(c);
           cam.lookAt(c);
-          rt.viewport = new Vector4(a * cell, (t * EL.length + e) * cell, cell, cell);
+          rt.viewport = new Vector4((e * AZ + a) * cell, t * cell, cell, cell);
           rt.scissor.copy(rt.viewport);
           rt.scissorTest = true;
           r.setRenderTarget(rt);
@@ -118,11 +119,14 @@ void main(){
     for (let k = 0; k < n * n; k++) {
       const a = T.chunks[k], b = T.chunks[k + 1];
       if (a === b) continue;
-      const P = new Float32Array((b - a) * 4), V = new Float32Array((b - a) * 4);
-      for (let i = a; i < b; i++) { P.set([T.x[i], T.z[i], -T.y[i], T.s[i]], (i - a) * 4); V.set([T.t[i], T.r[i], T.v[i] / 255, 0], (i - a) * 4); }
+      const p: number[] = [], v: number[] = [];
+      for (let i = a; i < b; i++) if (!TREES[T.t[i]].bush) { p.push(T.x[i], T.z[i], -T.y[i], T.s[i]); v.push(T.t[i], T.r[i], T.v[i] / 255, 0); }
+      if (!p.length) continue;
+      const P = Float32Array.from(p), V = Float32Array.from(v);
       const x = -700 + 200 * (k % n), y = -700 + 200 * Math.floor(k / n);
       this.chunk(P, V, new Vector3(x, 105, -y), 185);
     }
+    const cone = pickType(/pine|fir/), giant = pickType(/giant/), leafy = pickType(/oak|ash/), maple = pickType(/maple/);
     const r = mulberry(91), total = this.q.preset === 'low' ? 14000 : 34000, buckets = new Map<string, number[]>(), vx = layout.vista.x, vy = layout.vista.y;
     for (let i = 0; i < total * 2 && i < 90000; i++) {
       const m = r();
@@ -138,7 +142,7 @@ void main(){
       const z = w.outer(x, y);
       if (z < 58 && y < -780) continue;
       const key = `${Math.floor(x / 700)},${Math.floor(y / 700)}`, l = buckets.get(key) ?? [];
-      const far = Math.min(2.1, 1 + Math.max(0, dv - 500) / 2600), t = r() < 0.3 ? 3 : r() < 0.12 ? 4 : Math.floor(r() * 3);
+      const far = Math.min(2.1, 1 + Math.max(0, dv - 500) / 2600), kind = r() < 0.34 + fbm(x / 420, y / 420, 2) * 0.5 ? cone   : r() < 0.06 ? giant : fbm(x / 210 + 9, y / 210, 2) > 0.34 ? maple : leafy, t = kind[Math.floor(r() * kind.length)];
       l.push(x, z - 0.6, -y, (0.8 + r() * 0.6) * far, t, r() * 6.28, r(), 0);
       buckets.set(key, l);
     }

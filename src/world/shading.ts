@@ -6,9 +6,9 @@ const P = layout.trunk, D = layout.darkElf;
 export const shared = {
   uTime: { value: 0 },
   uSunDir: { value: new Vector3(-0.6, 0.72, 0.35).normalize() },
-  uFogCol: { value: new Color(0.50, 0.63, 0.74) },
-  uFogSun: { value: new Color(1.0, 0.86, 0.62) },
-  uFog: { value: new Vector3(0.00009, 0.00026, 150) }, // densitas atmosfer, densitas kabut lembah, tinggi skala
+  uFogCol: { value: new Color(0.44, 0.57, 0.71) },
+  uFogSun: { value: new Color(0.92, 0.73, 0.48) },
+  uFog: { value: new Vector3(0.00008, 0.0011, 44) }, // densitas atmosfer, densitas kabut lembah, tinggi skala
   uCamIn: { value: 0 },
   uCamUnder: { value: 0 },
   uNoise: { value: null as Texture | null },
@@ -39,30 +39,50 @@ float canopyLight(vec3 p){
   float under=(1.-smoothstep(560.,760.,length(p.xz)))*(1.-smoothstep(820.,1080.,p.y));
   vec2 q=p.xz-uSunDir.xz/uSunDir.y*(p.y-100.)+uWind*uTime*.35;
   float n=texture2D(uNoise,q/310.).r*.62+texture2D(uNoise,q/71.).g*.38;
-  return mix(1.,mix(.30,1.,smoothstep(.40,.56,n)),under);
+  return mix(1.,mix(.42,1.,smoothstep(.38,.54,n)),under);
 }
 float gSun, gIn, gUnder;
 void terraLight(){ gIn=insideTrunk(vTerra); gUnder=underRoot(vTerra); gSun=(1.-gIn)*(1.-gUnder)*canopyLight(vTerra); }
 vec3 terraAmbient(){ float up=smoothstep(100.,150.,vTerra.y);
-  return mix(mix(vec3(1.),vec3(1.9,1.5,1.05)*(1.-.25*smoothstep(0.,1.,length(vTerra.xz)/110.)),gIn),vec3(1.25,1.0,1.75),gUnder); }
+  return mix(mix(vec3(1.10,1.10,1.13),vec3(1.9,1.5,1.05)*(1.-.25*smoothstep(0.,1.,length(vTerra.xz)/110.)),gIn),vec3(1.25,1.0,1.75),gUnder); }
 vec3 terraFog(vec3 c){
   vec3 v=vTerra-cameraPosition; float d=length(v); vec3 r=v/max(d,1e-3);
   float k=1./uFog.z, dy=v.y*k, a=exp(-(max(cameraPosition.y,20.)-60.)*k);
   float od=uFog.x*d+uFog.y*a*(abs(dy)>.002?(1.-exp(-dy))/dy:1.)*d;
   od*=mix(1.,.16,max(uCamIn,gIn*.6)); float fa=1.-exp(-od); 
   float s=pow(max(dot(r,uSunDir),0.),6.);
-  vec3 fc=mix(uFogCol,uFogSun,s*.62); fc=mix(fc,vec3(.34,.24,.14),uCamIn*.86);
+  vec3 fc=mix(uFogCol,uFogSun,s*.5); fc=mix(fc,vec3(.34,.24,.14),uCamIn*.86);
   if(uCamUnder>.01){ fa=mix(fa,1.-exp(-d*.0075),uCamUnder); fc=mix(fc,vec3(.050,.036,.085),uCamUnder); }
   return mix(c,fc,fa);
 }`;
 
+/** Variasi padang bersama tanah dan rumput: x kering, y tinggi rumpun, z gerombol bunga. */
+export const MEADOW = /* glsl */ `
+vec3 meadow(vec2 g){ float a=texture2D(uNoise,g/211.).r, b=texture2D(uNoise,g/67.+.37).g, c=texture2D(uNoise,g/14.).b, d=texture2D(uNoise,g/37.+.71).g;
+  return vec3(smoothstep(.43,.62,a*.6+b*.4),smoothstep(.36,.64,c*.55+b*.2+d*.25),d); }
+void meadowCol(vec3 m,out vec3 base,out vec3 tip){
+  tip=mix(vec3(.138,.196,.036),vec3(.275,.275,.088),m.x*.85); tip*=mix(.94,.78,m.y); base=mix(vec3(.046,.074,.017),vec3(.100,.094,.032),m.x*.8); }
+`;
+
 export interface PatchOpts {
-  moss?: number; foliage?: number; wind?: 'leaf' | 'plant' | 'hang'; fade?: boolean; cover?: boolean; macro?: number;
-  vertexPars?: string; vertexMain?: string; fragmentPars?: string; map?: string; normal?: string; rough?: string; emissive?: string; end?: string;
+  moss?: number; foliage?: number; wind?: 'tree' | 'leaf' | 'plant' | 'hang'; fade?: boolean; cover?: boolean; macro?: number;
+  vertexPars?: string; vertexMain?: string; fragmentPars?: string; map?: string; normal?: string; rough?: string; ambient?: string; emissive?: string; end?: string;
   uniforms?: Record<string, IUniform>; key?: string;
 }
 
 const WIND: Record<string, string> = {
+  // batang nyaris diam, cabang mengayun menurut jaraknya dari batang, ujung daun paling lincah
+  tree: `vec3 org=vec3(0.);
+#ifdef USE_INSTANCING
+ org=instanceMatrix[3].xyz;
+#endif
+ float ph=dot(org.xz,vec2(.13,.17)), rd=length(position.xz), gust=.35+1.3*smoothstep(.36,.66,texture2D(uNoise,org.xz/160.-uWind*uTime*.021).r);
+ transformed.xz+=uWind*position.y*position.y*.00042*gust*(1.+.5*sin(uTime*.8+ph));
+ transformed.y+=sin(uTime*1.25+ph+position.x*.35+position.z*.27)*rd*.010*gust;
+#ifdef TERRA_LEAF
+ float lt=fract(uv.y*2.); lt*=lt; vec3 fq=position*vec3(1.9,1.3,1.7)+ph;
+ transformed+=(vec3(sin(uTime*2.3+fq.x+fq.y),sin(uTime*2.9+fq.z+fq.x)*.7,sin(uTime*2.6+fq.y+fq.z))*.085+vec3(uWind.x,-.25,uWind.y)*.11*(.5+.5*sin(uTime*1.7+fq.x)))*lt*gust;
+#endif`,
   leaf: `vec4 wp=vec4(transformed,1.);
 #ifdef USE_INSTANCING
  wp=instanceMatrix*wp; vec3 org=instanceMatrix[3].xyz;
@@ -92,7 +112,7 @@ export function patch<T extends Material>(m: T, o: PatchOpts = {}): T {
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, shared, o.uniforms);
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vTerra; uniform float uTime; uniform vec2 uWind; uniform vec3 uPlayer;\n${o.fade ? 'uniform vec4 uRange; varying float vFade;' : ''}${o.cover ? 'uniform float uCoverR;' : ''}\n${o.vertexPars ?? ''}`)
+      .replace('#include <common>', `#include <common>\nvarying vec3 vTerra; uniform float uTime; uniform vec2 uWind; uniform vec3 uPlayer;\n${o.fade ? 'uniform vec4 uRange; varying float vFade;' : ''}${o.cover ? 'uniform float uCoverR;' : ''}${o.wind === 'tree' ? ' uniform sampler2D uNoise;' : ''}\n${o.vertexPars ?? ''}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>\n${o.wind ? WIND[o.wind] : ''}\n${o.vertexMain ?? ''}${o.cover ? `
 #ifdef USE_INSTANCING
  float cd=distance((modelMatrix*vec4(instanceMatrix[3].xyz,1.)).xz,cameraPosition.xz); transformed*=1.-smoothstep(uCoverR*.72,uCoverR,cd);
@@ -106,14 +126,23 @@ export function patch<T extends Material>(m: T, o: PatchOpts = {}): T {
     let fr = s.fragmentShader
       .replace('#include <common>', `#include <common>\n${SHADING_PARS}\n${o.fade ? 'varying float vFade;' : ''}\n${o.moss ? 'uniform sampler2D tMoss, tMossN;' : ''}\n${o.fragmentPars ?? ''}`)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\n terraLight();${o.fade ? ' if(vFade<.999){ float dn=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); if(uRange_up()?dn>vFade:dn<=1.-vFade) discard; }' : ''}`)
-      .replace('#include <lights_fragment_begin>', ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight ); directLight.color*=gSun;'))
-      .replace('#include <aomap_fragment>', `#include <aomap_fragment>\n { vec3 ta=terraAmbient(); reflectedLight.indirectDiffuse*=ta; reflectedLight.indirectSpecular*=ta*ta; }${o.foliage ? `
- #if NUM_DIR_LIGHTS > 0
- { vec3 sl=normalize(directionalLights[0].direction); float tr=pow(clamp(dot(normalize(vViewPosition),-sl)*.5+.5,0.,1.),3.); reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.05,1.15,.45)*directionalLights[0].color*gSun*(tr*.42+.05)*${f(o.foliage)}*RECIPROCAL_PI; }
+      .replace('#include <lights_fragment_begin>', ShaderChunk.lights_fragment_begin.replace('getSunLightInfo( sunLight, directLight );', 'getSunLightInfo( sunLight, directLight ); directLight.color*=gSun;'))
+      .replace('#include <aomap_fragment>', `#include <aomap_fragment>\n { vec3 ta=terraAmbient()${o.ambient ? `*(${o.ambient})` : ''}; reflectedLight.indirectDiffuse*=ta; reflectedLight.indirectSpecular*=ta*ta; }${o.foliage ? `
+ reflectedLight.indirectSpecular*=.22; reflectedLight.directSpecular*=.45;
+ #if NUM_SUN_LIGHTS > 0
+ { vec3 sl=normalize(sunLights[0].direction); float tr=pow(clamp(dot(normalize(vViewPosition),-sl)*.5+.5,0.,1.),3.); reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.05,1.15,.45)*sunLights[0].color*gSun*(tr*.42+.05)*${f(o.foliage)}*RECIPROCAL_PI; }
  #endif` : ''}`)
       .replace('#include <fog_fragment>', `${o.end ?? ''}\n gl_FragColor.rgb=terraFog(gl_FragColor.rgb);`);
     if (o.fade) fr = fr.replace('varying float vFade;', 'varying float vFade; uniform vec4 uRange; bool uRange_up(){return uRange.x>0.;}');
     if (o.foliage) fr = fr.replace('#include <normal_fragment_begin>', ShaderChunk.normal_fragment_begin.replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;', 'float faceDirection = 1.0;'));
+    // daun yang menempel di kamera orang ketiga memudar
+    if (o.foliage && o.wind === 'tree') fr = fr.replace('#include <alphatest_fragment>', ` { float nd=smoothstep(.7,2.6,length(vViewPosition)); if(nd<.999&&fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))>nd) discard; }
+#include <alphatest_fragment>`);
+    // alpha dinaikkan menurut mip agar tajuk jauh tidak menipis
+    if (o.foliage) fr = fr.replace('#include <alphatest_fragment>', `#ifdef USE_MAP
+ { vec2 ts=vec2(textureSize(map,0)), dx=dFdx(vMapUv)*ts, dy=dFdy(vMapUv)*ts; diffuseColor.a*=1.+.24*max(0.,.5*log2(max(dot(dx,dx),dot(dy,dy)))); }
+#endif
+#include <alphatest_fragment>`);
     if (o.map) fr = fr.replace('#include <map_fragment>', o.map);
     if (o.macro) fr = fr.replace('#include <map_fragment>', `#include <map_fragment>\n { float mn=texture2D(uNoise,vTerra.xz/${f(o.macro)}+vTerra.y/${f(o.macro * 1.7)}).r+texture2D(uNoise,vTerra.zy/${f(o.macro * 0.31)}).g; diffuseColor.rgb*=.62+.38*mn; }`);
     if (o.moss) {

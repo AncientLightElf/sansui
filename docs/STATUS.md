@@ -15,10 +15,21 @@ Diuji otomatis di Chromium dengan WebGL perangkat lunak (`npm run test:world`, `
 
 | | |
 | --- | --- |
-| Unduhan total `dist` | 41 MB, zona dimuat bertahap |
-| Model dunia | 111 GLB, 16,6 MB |
-| Preset Tinggi, 1600 × 900 | 105 sampai 392 draw call (terberat di gerbang); 0,17 sampai 2,2 juta segitiga |
-| Preset Rendah | 250 sampai 313 draw call; 0,7 sampai 1,1 juta segitiga |
+| Unduhan total `dist` | 46 MB, zona dimuat bertahap |
+| Model dunia | 124 GLB, 20,7 MB |
+| Preset Ultra | sampai 430 draw call; 5 juta segitiga |
+| Preset Tinggi, 1600 × 900 | 102 sampai 506 draw call (terberat di gerbang); 0,17 sampai 3,9 juta segitiga |
+| Preset Sedang | 112 sampai 394 draw call; 1,6 sampai 2,4 juta segitiga |
+| Preset Rendah (bawaan HP) | 81 sampai 328 draw call; 0,76 sampai 0,92 juta segitiga, 1,0 sampai 1,4 juta pada frame yang memperbarui bayangan |
+
+| Preset | Rumput | Pohon detail / ringan | Bayangan |
+| --- | --- | --- | --- |
+| Rendah | 24 m, 3 tuft/m² | 20 / 70 m | 2 × 1024, 40 m, tiap 2 frame |
+| Sedang | 34 m, 4 tuft/m² | 30 / 95 m | 2 × 1024, 80 m, tiap 2 frame |
+| Tinggi | 48 m, 7 tuft/m² | 38 / 125 m | 2 × 2048, 115 m |
+| Ultra | 62 m, 9 tuft/m² | 50 / 150 m | 2 × 3072, 150 m |
+
+Setelah jarak ringan, pohon menjadi impostor berpencahayaan.
 
 FPS **belum diukur di perangkat sungguhan**. Lingkungan uji tidak punya GPU, jadi angka FPS dari sana tidak berarti.
 
@@ -29,7 +40,7 @@ FPS **belum diukur di perangkat sungguhan**. Lingkungan uji tidak punya GPU, jad
 - Tidak ada NPC, percakapan, misi, pertarungan, inventaris, atau multipemain; HUD tidak menampilkannya sebagai tombol palsu
 - Rumah hanya bisa dilihat dari luar. Portal di plaza gerbang aktif; Portal Kayu masih berupa lokasi
 - Guild belum punya petugas, pendaftaran, atau misi; papannya hanya mencatat tempat yang ditemukan
-- Pohon dan bangunan prosedural: konsisten, tetapi belum setara aset pahatan tangan AAA
+- Bangunan prosedural: konsisten, tetapi belum setara aset pahatan tangan AAA
 - Tekstur masih WebP, belum KTX2, sehingga memori GPU di HP lebih besar dari seharusnya
 - Suara disintesis; belum ada musik rekaman. Paket Android belum dibuat
 

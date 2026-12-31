@@ -168,21 +168,36 @@
   "alpha": 0.45,
   "rough": 0.75,
   "side": "double",
-  "foliage": 1
+  "foliage": 1,
+  "color": [
+   0.72,
+   0.74,
+   0.62
+  ]
  },
  "M_Leaves": {
   "map": "leaves",
   "alpha": 0.45,
   "rough": 0.72,
   "side": "double",
-  "foliage": 1
+  "foliage": 1,
+  "color": [
+   0.74,
+   0.7,
+   0.54
+  ]
  },
  "M_Plants": {
   "map": "plants",
   "alpha": 0.45,
   "rough": 0.7,
   "side": "double",
-  "foliage": 1
+  "foliage": 1,
+  "color": [
+   0.86,
+   0.66,
+   0.46
+  ]
  },
  "M_Canopy": {
   "map": "canopy_c",
@@ -204,5 +219,28 @@
   "map": "rockscan2_c",
   "normal": "rockscan2_n",
   "rough": 0.9
+ },
+ "M_Foliage": {
+  "map": "foliage_c",
+  "normal": "foliage_n",
+  "alpha": 0.4,
+  "rough": 0.68,
+  "side": "double",
+  "foliage": 1.25,
+  "color": [
+   0.8,
+   0.69,
+   0.5
+  ]
+ },
+ "M_BarkPine": {
+  "map": "pinebark_c",
+  "set": "pinebark",
+  "moss": 0.35
+ },
+ "M_BarkAsh": {
+  "map": "innerbark_c",
+  "set": "innerbark",
+  "moss": 0.7
  }
 }

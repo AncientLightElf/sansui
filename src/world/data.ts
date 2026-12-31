@@ -1,4 +1,5 @@
 import layout from '../data/layout.json';
+import trees from '../data/trees.json';
 import { assetUrl, fetchRetry } from '../config/target';
 import { clamp, fbm, lerp, smooth } from '../core/math';
 
@@ -18,7 +19,20 @@ export interface WorldJson {
 export type Placement = [number, number, number, number, number, number, number, number];
 export interface Scatter { x: Float32Array; y: Float32Array; z: Float32Array; s: Float32Array; r: Float32Array; t: Uint8Array; v: Uint8Array; chunks: number[]; count: number }
 
+/** Jenis pohon menurut indeks di trees.bin; dibuat oleh tools/trees/build.mjs. */
+export const TREES = trees.map((t) => ({ ...t, bush: t.id.includes('bush') }));
+/** Warna acak per pohon: dari hijau dingin ke zaitun hangat. */
+export function treeTint(v: number): [number, number, number] {
+  const b = 0.84 + ((v * 97) % 1) * 0.3;
+  return [b * (0.86 + v * 0.3), b * (0.97 + v * 0.06), b * (0.94 - v * 0.2)];
+}
+
 const HOLE = 65535;
+async function pixels(url: string) {
+  const bmp = await createImageBitmap(await (await fetchRetry(url)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), g = new OffscreenCanvas(bmp.width, bmp.height).getContext('2d', { willReadFrequently: true })!;
+  g.drawImage(bmp, 0, 0);
+  return g.getImageData(0, 0, bmp.width, bmp.height);
+}
 
 export class WorldData {
   json!: WorldJson;
@@ -26,6 +40,9 @@ export class WorldData {
   crown!: number[][];
   height!: Float32Array;
   cover!: Uint8Array;
+  /** Kerapatan rumput 0..255 per 1 m, baris pertama di selatan. */
+  lawn!: Uint8Array;
+  lawnSize = 0;
   trees!: Scatter;
   rocks!: Scatter;
   private riverCells = new Map<number, number[]>();
@@ -35,14 +52,19 @@ export class WorldData {
     let done = 0;
     const get = async <T>(f: string, as: 'json' | 'arrayBuffer') => {
       const r = (await (await fetchRetry(assetUrl(`world/${f}`)))[as]()) as T;
-      progress(++done / 7);
+      progress(++done / 8);
       return r;
     };
+    const lawn = pixels(assetUrl('world/lawn.webp')).then((v) => { progress(++done / 8); return v; });
     const [json, placements, crown, h, cover, trees, rocks] = await Promise.all([
       get<WorldJson>('world.json', 'json'), get<WorldData['placements']>('placements.json', 'json'), get<number[][]>('crown.json', 'json'),
       get<ArrayBuffer>('height.bin', 'arrayBuffer'), get<ArrayBuffer>('cover.bin', 'arrayBuffer'), get<ArrayBuffer>('trees.bin', 'arrayBuffer'), get<ArrayBuffer>('rocks.bin', 'arrayBuffer'),
     ]);
     Object.assign(this, { json, placements, crown, cover: new Uint8Array(cover) });
+    const { data, width, height: rows } = await lawn;
+    this.lawnSize = width;
+    this.lawn = new Uint8Array(width * rows);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < width; i++) this.lawn[(rows - 1 - j) * width + i] = data[(j * width + i) * 4];
     const q = new Uint16Array(h), k = (json.zmax - json.zmin) / 65535;
     this.height = Float32Array.from(q, (v) => (v === HOLE ? NaN : v * k + json.zmin));
     const last = json.river.pts[json.river.pts.length - 1];
@@ -84,6 +106,10 @@ export class WorldData {
   groundSafe(x: number, y: number) {
     const h = this.ground(x, y);
     return Number.isNaN(h) ? 100 : h;
+  }
+  lawnAt(x: number, y: number) {
+    const { half } = this.json, i = Math.floor(x + half), j = Math.floor(y + half), M = this.lawnSize;
+    return i < 0 || j < 0 || i >= M || j >= M ? 0 : this.lawn[j * M + i] / 255;
   }
   coverAt(x: number, y: number) {
     const { half, grid, n } = this.json;

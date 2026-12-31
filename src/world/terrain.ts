@@ -1,12 +1,12 @@
-import { BufferAttribute, BufferGeometry, ClampToEdgeWrapping, DataArrayTexture, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshStandardMaterial, RepeatWrapping, RGBAFormat, SRGBColorSpace, NoColorSpace, Group, Vector3, ImageBitmapLoader, Texture } from 'three';
+import { BufferAttribute, BufferGeometry, ClampToEdgeWrapping, DataArrayTexture, DataTexture, RedFormat, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshStandardMaterial, RepeatWrapping, RGBAFormat, SRGBColorSpace, NoColorSpace, Group, Vector3, ImageBitmapLoader, Texture } from 'three';
 import { assetUrl } from '../config/target';
 import type { WorldData } from './data';
 import type { Materials } from './materials';
 import type { Quality } from '../quality/quality';
-import { patch } from './shading';
+import { MEADOW, patch } from './shading';
 import { layout } from './data';
 
-const LAYERS = ['soil', 'forest', 'litter', 'rock', 'moss'];
+const LAYERS = ['soil', 'forest', 'litter', 'rock', 'moss', 'turf'];
 
 async function pixels(lib: Materials, name: string, size: number) {
   const t = await lib.texture(name), cv = new OffscreenCanvas(size, size), g = cv.getContext('2d', { willReadFrequently: true })!;
@@ -40,7 +40,7 @@ async function layerArrays(lib: Materials, q: Quality) {
 
 const FRAG = /* glsl */ `
 vec2 gp=vec2(vTerra.x,-vTerra.z); vec2 suv=gp/1600.+.5; float inn=step(max(abs(gp.x),abs(gp.y)),800.);
-vec3 sp=texture2D(tSplat,suv).rgb*inn; float shd=mix(.75,texture2D(tShade,suv).r,inn);
+vec3 sp=texture2D(tSplat,suv).rgb*inn; float lawn=texture2D(tLawn,suv).r*inn; float shd=mix(.75,texture2D(tShade,suv).r,inn);
 vec3 gN=normalize(transpose(mat3(viewMatrix))*vNormal); float camD=distance(vTerra,cameraPosition);
 float n1=texture2D(uNoise,gp/57.).r, n2=texture2D(uNoise,gp/9.3).g, n3=texture2D(uNoise,gp/210.).b;
 float steep=max(sp.g,smoothstep(.80,.66,gN.y));
@@ -54,8 +54,10 @@ for(int i=0;i<5;i++){ if(w[i]<.02) continue; float sc=i==3?6.5:(i==0?3.1:(i==4?2
  vec4 a=textureGrad(tLA,vec3(u,float(i)),gdx/sc,gdy/sc); vec4 b=textureGrad(tLB,vec3(u,float(i)),gdx/sc,gdy/sc);
  float hw=w[i]*(.25+a.a); hw=pow(hw,2.2); cA+=a*hw; cB+=b*hw; tot+=hw; }
 cA/=max(tot,1e-4); cB/=max(tot,1e-4);
-vec3 col=cA.rgb; col=mix(col,mix(vec3(dot(col,vec3(.33))),col,.55)*vec3(.92,.86,.74),w[0]); col*=(.62+.75*n3)*(.82+.36*n1); col=mix(col,col*vec3(.80,1.02,.62),.55*(1.-w[0])*(1.-w[3]));
+vec3 col=cA.rgb; col=mix(col,mix(vec3(dot(col,vec3(.33))),col,.62)*vec3(.74,.70,.56),w[0]); col*=(.62+.75*n3)*(.82+.36*n1); col=mix(col,col*vec3(.80,1.02,.62),.55*(1.-w[0])*(1.-w[3]));
 col*=1.-.55*sp.b*(1.-smoothstep(.0,.3,w[3]))*.6;
+{ vec3 mw=meadow(gp), gb, gt; meadowCol(mw,gb,gt); vec2 tu=gp/1.9; vec4 tA=textureGrad(tLA,vec3(tu,5.),gdx/1.9,gdy/1.9), tB=textureGrad(tLB,vec3(tu,5.),gdx/1.9,gdy/1.9); float lum=mix(.35+tA.r*2.9,1.,smoothstep(16.,60.,camD)), near=1.-smoothstep(uGrassR*.62,uGrassR*.98,camD);
+ vec3 turf=mix(gb,gt,clamp(lum*.30+.14*n2,0.,1.))*mix(.86,.30+.52*lum,near); float tw=smoothstep(.12,.70,lawn+(n2-.5)*.3)*.96*(1.-w[3]); col=mix(col,turf,tw); cB=mix(cB,tB,tw); }
 vec3 farC=texture2D(tCanopy,gp/62.).rgb*(.55+.9*texture2D(uNoise,gp/390.).r); float farW=smoothstep(170.,520.,camD)*(1.-w[3]*.8)*(1.-w[0]*inn*.75)*(1.-.8*inn*(1.-shd));
 col=mix(col,farC*vec3(.72,.86,.60),farW); diffuseColor.rgb=col; float tRough=mix(cB.b,.95,farW)*mix(1.,.55,sp.b); float tAO=mix(cB.a,1.,farW);
 `;
@@ -78,8 +80,8 @@ export class Terrain {
     this.mat = new MeshStandardMaterial({ roughness: 1 });
     patch(this.mat, {
       key: 'terrain',
-      uniforms: { tLA: { value: la }, tLB: { value: lb }, tSplat: { value: splat }, tShade: { value: shade }, tCanopy: { value: canopy } },
-      fragmentPars: 'precision highp sampler2DArray; uniform sampler2DArray tLA, tLB; uniform sampler2D tSplat, tShade, tCanopy;',
+      uniforms: { tLA: { value: la }, tLB: { value: lb }, tSplat: { value: splat }, tShade: { value: shade }, tCanopy: { value: canopy }, tLawn: { value: this.lawn() }, uGrassR: { value: this.q.grassR } },
+      fragmentPars: 'precision highp sampler2DArray; uniform sampler2DArray tLA, tLB; uniform sampler2D tSplat, tShade, tCanopy, tLawn; uniform float uGrassR;' + MEADOW,
       map: FRAG,
       rough: 'float roughnessFactor=tRough;',
       normal: `vec2 dn=(cB.xy*2.-1.)*(1.-farW*.6)*1.15; vec3 tn=normalize(vec3(gN.x+dn.x,gN.y,gN.z-dn.y)); normal=normalize((viewMatrix*vec4(tn,0.)).xyz); diffuseColor.rgb*=mix(1.,tAO,.8);`,
@@ -95,6 +97,11 @@ export class Terrain {
     const outer = new Mesh(this.outer(), this.mat);
     outer.receiveShadow = false;
     this.group.add(outer);
+  }
+  private lawn() {
+    const M = this.w.lawnSize, t = new DataTexture(this.w.lawn, M, M, RedFormat);
+    t.unpackAlignment = 1; t.generateMipmaps = true; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.wrapS = t.wrapT = ClampToEdgeWrapping; t.needsUpdate = true;
+    return t;
   }
   private async map(name: string) {
     const l = new ImageBitmapLoader();

@@ -62,7 +62,7 @@ export class Menus {
   credits() {
     this.show(() => this.panel('Kredit',
       h('p', {}, 'Terra: Isekai Reincarnation, wilayah pertama: Kerajaan Elf di bawah Yggdrasil. Status: prototipe internal.'),
-      h('h3', {}, 'Tekstur dan langit'), h('p', {}, 'Poly Haven dan ambientCG (CC0), batu berlumut oleh rubberduck (CC0), daun dan kulit pohon dari ez-tree oleh Daniel Greenheck (MIT).'), h('p', {}, 'Tekstur semak dan rumput oleh LOLIPOP (@lolipop_1707), lisensi CC BY 4.0, dipotong dan digabung ke atlas.'),
+      h('h3', {}, 'Tekstur dan langit'), h('p', {}, 'Poly Haven dan ambientCG (CC0), batu berlumut oleh rubberduck (CC0), pohon dibuat dengan ez-tree oleh Daniel Greenheck (MIT), kulit pinus dari TextureCan (CC0).'), h('p', {}, 'Tekstur semak dan rumput oleh LOLIPOP (@lolipop_1707), lisensi CC BY 4.0, dipotong dan digabung ke atlas.'),
       h('h3', {}, 'Karakter'), ...ROSTER.map((r) => h('p', {}, `${r.name}: ${r.credit}`)),
       h('h3', {}, 'Huruf'), h('p', {}, 'Marcellus dan Alegreya Sans, SIL Open Font License.'),
       h('h3', {}, 'Perangkat lunak'), h('p', {}, 'three.js, three-mesh-bvh, postprocessing, n8ao, meshoptimizer. Model dibuat dengan Blender. Seluruh suara disintesis langsung di perangkat.')));
@@ -73,7 +73,7 @@ export class Menus {
     const range = (k: 'sensitivity' | 'distance' | 'volume' | 'ambience' | 'music' | 'steps', label: string, a: number, b: number, st: number) => { const i = h('input', { type: 'range', min: a, max: b, step: st, value: s[k], 'aria-label': label }); i.addEventListener('input', () => { s[k] = Number(i.value); changed(k); }); return h('div', { class: 'baris' }, h('span', {}, label), i); };
     const check = (k: 'adaptive' | 'invertY' | 'mute' | 'debug' | 'runToggle', label: string, note?: string) => { const i = h('input', { type: 'checkbox', 'aria-label': label }); i.checked = s[k]; i.addEventListener('change', () => { s[k] = i.checked; changed(k); }); return h('label', { class: 'baris' }, h('span', {}, label, note ? h('small', {}, note) : null), i); };
     this.show(() => {
-      const pick = h('div', { class: 'pilih', role: 'group', 'aria-label': 'Mutu grafis' }, ...(['low', 'medium', 'high'] as Preset[]).map((p, i) => h('button', { 'aria-pressed': String(s.preset === p), onclick: () => { if (s.preset === p) return; s.preset = p; saveSettings(); this.confirmReload(); } }, ['Rendah', 'Sedang', 'Tinggi'][i])));
+      const pick = h('div', { class: 'pilih', role: 'group', 'aria-label': 'Mutu grafis' }, ...(['low', 'medium', 'high', 'ultra'] as Preset[]).map((p, i) => h('button', { 'aria-pressed': String(s.preset === p), onclick: () => { if (s.preset === p) return; s.preset = p; saveSettings(); this.confirmReload(); } }, ['Rendah', 'Sedang', 'Tinggi', 'Ultra'][i])));
       return this.panel('Pengaturan',
         h('h3', {}, 'Grafis'), h('div', { class: 'baris' }, h('span', {}, 'Mutu', h('small', {}, 'Mengubahnya memuat ulang dunia')), pick), check('adaptive', 'Resolusi menyesuaikan', 'Turun sementara saat gambar tersendat'), check('debug', 'Panel pengujian', 'FPS, draw call, segitiga, memori, zona'),
         h('h3', {}, 'Kamera dan gerak'), range('sensitivity', 'Kepekaan', 0.3, 2.5, 0.05), range('distance', 'Jarak kamera', 1.6, 9, 0.1), check('invertY', 'Balik arah tegak'), isTouch ? null : check('runToggle', 'Shift sekali tekan untuk lari'),

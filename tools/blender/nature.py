@@ -5,34 +5,6 @@ def cell(cx, cy, n=2, pad=.004): return cx / n + pad, 1 - (cy + 1) / n + pad, (c
 def card(m, c, nrm, upv, sx, sy, uv, mat, tint, shn, base=False):
     x = unit(np.cross(upv, nrm)); y = unit(np.cross(nrm, x)); u0, v0, u1, v1 = uv; o = 0 if base else -.5
     P = [c + x * sx * a + y * sy * b for a, b in ((-.5, o), (.5, o), (.5, o + 1), (-.5, o + 1))]; m.add(P, shn if np.ndim(shn) == 2 else np.tile(shn, (4, 1)), [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], [[0, 1, 2], [0, 2, 3]], mat, tint)
-def tree(m, lod, seed, H, r0, crown, cells, ncard, size, nb=9, first=.3, spread=.85, lean=.06, root=0, up=.55, bark=(1, 1, 1)):
-    r = np.random.default_rng(seed); sides = (12, 6)[lod]; n = (12, 6)[lod]; t = np.linspace(0, 1, n); T_ = np.c_[lean * H * np.sin(t * 2.2 + seed) * t, lean * H * np.sin(t * 3.1 + seed * 2) * t, H * .86 * t]
-    rad = r0 * ((1 - t) ** .8 * .92 + .06) * (1 + .55 * np.exp(-t * H / (r0 * 2.2))); T_[0, 2] = -.8; m.tube(T_, rad, 'M_Bark', sides, bump=.10 if not lod else 0, uvs=min(1.9, r0 * 5), tint=bark, lobes=5 if root else 0); tips = [T_[-1]]
-    if root:
-        for k in range(root): a = 2 * math.pi * k / root + r.uniform(-.3, .3); c, s = math.cos(a), math.sin(a); L_ = r0 * r.uniform(2.6, 4.4); m.tube(spline([[c * r0 * .5, s * r0 * .5, r0 * 1.6], [c * r0 * 1.3, s * r0 * 1.3, r0 * .55], [c * L_ * .7, s * L_ * .7, .06], [c * L_ - s * .8, s * L_ + c * .8, -.5]], 7 if not lod else 4), np.linspace(r0 * .5, r0 * .12, 7 if not lod else 4), 'M_Bark', 7 if not lod else 5, bump=.15, uvs=1.6, tint=bark)
-    cz, cr, ch = crown
-    for k in range(nb):
-        f = first + (1 - first) * (k + .5) / nb * .95; i = f * (n - 1); j = min(int(i), n - 2); p = T_[j] + (T_[j + 1] - T_[j]) * (i - j); a = k * 2.4 + r.uniform(-.3, .3); ln = cr * spread * (1.05 - .55 * abs(f - .55) * 1.6) * r.uniform(.8, 1.1); c, s = math.cos(a), math.sin(a)
-        Q = spline([p, p + A(c * ln * .35, s * ln * .35, ln * up * .3), p + A(c * ln * .72, s * ln * .72, ln * up * .75), p + A(c * ln, s * ln, ln * up * .85)], 6 if not lod else 3); rb = np.interp(f, t, rad) * .5; m.tube(Q, np.linspace(rb, rb * .16, len(Q)), 'M_Bark', 7 if not lod else 4, bump=.1 if not lod else 0, uvs=1.2, tint=bark); tips += [Q[-1], Q[len(Q) // 2 + 1]]
-        if not lod:
-            for q in (.45, .68, .85):
-                b = Q[int(q * 5)]; a2 = a + r.choice([-1, 1]) * r.uniform(.6, 1.1); l2 = ln * r.uniform(.3, .5); e = b + A(math.cos(a2) * l2, math.sin(a2) * l2, l2 * r.uniform(.2, .7)); m.tube([b, (b + e) / 2 + A(0, 0, .1 * l2), e], [rb * .4, rb * .25, rb * .08], 'M_Bark', 5, uvs=1., caps=False, tint=bark); tips.append(e)
-    tips = np.array(tips); C = A(T_[-1, 0] * .6, T_[-1, 1] * .6, cz)
-    for k in range(ncard):
-        b = tips[int(r.integers(len(tips)))]; d = unit(r.normal(size=3)); p = b + d * r.uniform(.2, 1.) * cr * .30 * A(1, 1, .75); q = (p - C) / A(cr, cr, ch); l = np.linalg.norm(q)
-        if l > 1.12: p = C + (p - C) / l * 1.1; q = (p - C) / A(cr, cr, ch); l = 1.1
-        o = unit(q + A(0, 0, .25)); nr = unit(o * .8 + r.normal(size=3) * .55); ao = np.clip(.30 + .62 * min(l, 1) ** 1.6 + .22 * q[2], .22, 1.12) * r.uniform(.86, 1.1); s_ = size * r.uniform(.8, 1.25); w = r.uniform(-.07, .07); card(m, p, nr, unit(r.normal(size=3) + A(0, 0, .6)), s_, s_, cell(*cells[int(r.integers(len(cells)))]), 'M_Leaves', (ao * (1 + w), ao, ao * (1 - w)), unit(o + nr * .35))
-def conifer(m, lod, seed, H, r0):
-    r = np.random.default_rng(seed); n = 8 if not lod else 4; t = np.linspace(0, 1, n); m.tube(np.c_[.2 * np.sin(t * 3), .2 * np.sin(t * 2 + 1), H * t - .5], r0 * (1 - t) ** .85 + .03, 'M_Bark', 9 if not lod else 5, uvs=1.4, tint=(.85, .7, .6)); lv = 15 if not lod else 8
-    for k in range(lv):
-        f = k / (lv - 1); z = H * (.16 + .82 * f); R = H * .225 * (1 - f) ** .8 + .5; c = (7 if f < .6 else 5) - 2 * lod
-        for j in range(c):
-            a = 2 * math.pi * j / c + k * .9 + r.uniform(-.2, .2); d = A(math.cos(a), math.sin(a), 0); out = unit(d + A(0, 0, -.28)); nr = unit(A(0, 0, 1) + d * .3); s_ = R * 1.22; ao = (.5 + .5 * f) * r.uniform(.85, 1.1)
-            for tw in ((-.35, .35) if not lod else (0,)): n2 = unit(nr + np.cross(d, A(0, 0, 1)) * tw * 1.6); card(m, d * R * .1 + A(0, 0, z), n2, out, s_ * 1.05, s_, cell(1, 1), 'M_Leaves', (ao * .92, ao, ao * .95), unit(d + A(0, 0, .8)), base=True)
-TREES = [lambda m, l: tree(m, l, 3, 17, .46, (11.8, 6.6, 5.6), [(0, 0), (1, 0)], (430, 120)[l], (2.35, 4.3)[l], 9, .32),
-         lambda m, l: tree(m, l, 11, 23, .52, (16, 5.6, 7.6), [(1, 0), (0, 0)], (450, 125)[l], (2.45, 4.4)[l], 11, .36, .8),
-         lambda m, l: tree(m, l, 17, 13, .3, (9, 4.6, 4.2), [(0, 1), (1, 0)], (290, 85)[l], (2.0, 3.6)[l], 8, .34, .9, .1, bark=(1.1, 1.05, 1)),
-         lambda m, l: conifer(m, l, 5, 25, .42), lambda m, l: tree(m, l, 23, 36, 1.55, (26.5, 14, 9.5), [(0, 0), (0, 0), (1, 0)], (980, 260)[l], (3.7, 7.0)[l], 13, .36, .95, .05, root=8, up=.42)]
 PU = lambda cx, cy, w=1, h=1: (cx / 4 + .003, 1 - (cy + h) / 4 + .003, (cx + w) / 4 - .003, 1 - cy / 4 - .003)
 def blade(m, a, ln, w, uv, rise, droop, tint, seg=4, tw=0., base=0.):
     d = A(math.cos(a), math.sin(a), 0); sd = A(-d[1], d[0], 0); t = np.linspace(0, 1, seg + 1); x = ln * (np.sin(t * droop) / max(droop, .01)) * math.cos(rise) + base; z = ln * (t * math.sin(rise) - droop * .42 * t ** 2.2); C = d * x[:, None]; C[:, 2] = z
@@ -89,7 +61,7 @@ def planter(m, l, kind):
         for e in (0, 1.57): x = A(math.cos(a + e), math.sin(a + e), 0); card(m, c, A(-x[1], x[0], 0), A(0, 0, 1), s_, s_, u, 'M_Plants', (.9, .95, .85), A(.2 * math.cos(a), .2 * math.sin(a), 1.), base=True)
     for k in range((14, 5)[l] if kind == 0 else (46, 14)[l]): a = r.uniform(0, TAU_); q = 1.65 * math.sqrt(r.uniform(.05, 1)); p = A(q * math.cos(a), q * math.sin(a), .72 + r.uniform(.28, .62)); s_ = r.uniform(.13, .22) * (1 if not l else 1.6); card(m, p, unit(A(math.cos(a) * .7, math.sin(a) * .7, 1)), A(1, 0, .1), s_, s_, PU(k % 2, 3), 'M_Plants', (1, 1, 1), A(0, 0, 1))
 TAU_ = 2 * math.pi
-ALL = {f'tree_{i}': f for i, f in enumerate(TREES)} | {'fern': fern, 'broad': broad, 'grass': grass, 'bush': bush, 'flower_white': lambda m, l: flowers(m, l, 0), 'flower_violet': lambda m, l: flowers(m, l, 1), 'wisteria': wisteria, 'spray': spray, 'ivy': ivy, 'puff': puff, 'planter_a': lambda m, l: planter(m, l, 0), 'planter_b': lambda m, l: planter(m, l, 1)}
+ALL = {'fern': fern, 'broad': broad, 'grass': grass, 'bush': bush, 'flower_white': lambda m, l: flowers(m, l, 0), 'flower_violet': lambda m, l: flowers(m, l, 1), 'wisteria': wisteria, 'spray': spray, 'ivy': ivy, 'puff': puff, 'planter_a': lambda m, l: planter(m, l, 0), 'planter_b': lambda m, l: planter(m, l, 1)}
 if __name__ == '__main__':
     reset()
     for n, f in ALL.items():

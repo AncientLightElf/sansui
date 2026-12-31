@@ -5,14 +5,11 @@ import { layout, type WorldData } from './data';
 import type { Quality } from '../quality/quality';
 import { clamp, hash2, mulberry, valueNoise, wrapAngle } from '../core/math';
 
-/** Kerapatan per m2 dan skala tiap jenis; bunga bergerombol lewat noise. */
+/** Tanaman peneduh; rumput dan bunga ada di grass.ts. */
 const KINDS = [
-  { id: 'grass', n: 2.6, s: [0.75, 1.5], cap: 26000 },
-  { id: 'fern', n: 0.2, s: [0.9, 2.3], cap: 2200 },
-  { id: 'broad', n: 0.13, s: [0.9, 2.2], cap: 1500 },
+  { id: 'fern', n: 0.36, s: [0.9, 2.3], cap: 4000 },
+  { id: 'broad', n: 0.08, s: [0.8, 1.9], cap: 1500 },
   { id: 'bush', n: 0.016, s: [0.45, 0.95], cap: 260 },
-  { id: 'flower_white', n: 0.2, s: [0.45, 0.85], cap: 2200 },
-  { id: 'flower_violet', n: 0.2, s: [0.45, 0.85], cap: 2200 },
 ] as const;
 const C = 8;
 
@@ -62,7 +59,7 @@ export class GroundCover {
       const want = d.n * C * C * this.q.coverDensity, n = Math.floor(want) + (rnd() < want % 1 ? 1 : 0), l: number[] = [];
       for (let a = 0; a < n; a++) {
         const x = (i + rnd()) * C, y = (j + rnd()) * C, cov = this.cov(x, y), clump = valueNoise(x / 11 + k * 37, y / 11 - k * 13) * 0.5 + 0.5;
-        const gate = k === 0 ? 0.25 + clump * 0.9 : k >= 4 ? clamp((clump - 0.56) * 5, 0, 1) : clamp((clump - 0.3) * 2.2, 0.06, 1);
+        const gate = clamp((clump - 0.3) * 2.2, 0.06, 1);
         if (rnd() > cov * gate) continue;
         const z = this.w.ground(x, y);
         if (Number.isNaN(z)) continue;

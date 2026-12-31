@@ -2,8 +2,8 @@ import { Group, Matrix4, Object3D, PointLight, Vector3 } from 'three';
 import type { Assets } from '../assets/loader';
 import type { Collision } from '../collision/collision';
 import type { Quality } from '../quality/quality';
-import type { WorldData } from './data';
-import { layout } from './data';
+import { TREES, type WorldData } from './data';
+import { layout, treeTint } from './data';
 import { InstanceField, writeMatrix, type FieldOpts } from './instances';
 import type { Materials } from './materials';
 import { hash2, mulberry } from '../core/math';
@@ -17,7 +17,6 @@ const RULES: [RegExp, Omit<FieldOpts, 'cls'> & { cls: string }][] = [
   [/^planter/, { d0: 34, d1: 240, cls: 'planter', shadow: true }],
   [/./, { d0: 40, d1: 180, cls: 'prop', shadow: true }],
 ];
-const TREES: { r: number; h: number }[] = [{ r: 0.36, h: 9 }, { r: 0.38, h: 10 }, { r: 0.3, h: 7 }, { r: 0.32, h: 12 }, { r: 0.95, h: 18 }];
 
 export class Props {
   readonly forest = new Group();
@@ -31,7 +30,7 @@ export class Props {
   constructor(private assets: Assets, private lib: Materials, private w: WorldData, private q: Quality, private col: Collision) {}
 
   private async field(root: Object3D, id: string, mats: Float32Array, o: FieldOpts, cols?: Float32Array) {
-    const k = this.q.detail, f = new InstanceField(root, id, await this.assets.get(id, true), this.lib, mats, { ...o, d0: o.far ? o.d0 : o.d0 * Math.min(k, 1.25), d1: o.far ? o.d1 : o.d1 * Math.min(k, 1.25) }, cols);
+    const k = this.q.detail, f = new InstanceField(root, id, await this.assets.get(id, true), this.lib, mats, { ...o, d0: o.far || o.exact ? o.d0 : o.d0 * Math.min(k, 1.25), d1: o.far || o.exact ? o.d1 : o.d1 * Math.min(k, 1.25) }, cols);
     this.fields.push(f);
     return f;
   }
@@ -48,17 +47,17 @@ export class Props {
 
   private trees(jobs: Promise<unknown>[]) {
     const { trees: T, rocks: R } = this.w;
-    for (let t = 0; t < 5; t++) {
+    for (let t = 0; t < TREES.length; t++) {
+      const { id, r, h, bush } = TREES[t];
       const ix: number[] = [];
       for (let i = 0; i < T.count; i++) if (T.t[i] === t) ix.push(i);
       const m = new Float32Array(ix.length * 16), c = new Float32Array(ix.length * 3);
       ix.forEach((i, k) => {
         writeMatrix(m, k, T.x[i], T.y[i], T.z[i] - 0.1, T.r[i], 0, T.s[i]);
-        const v = T.v[i] / 255, b = 0.86 + ((i * 7) % 11) / 38;
-        c.set([b * (0.8 + v * 0.36), b * (0.94 + v * 0.12), b * (0.66 + v * 0.14)], k * 3);
-        this.col.addPost(T.x[i], T.z[i], -T.y[i], TREES[t].r * T.s[i], TREES[t].h);
+        c.set(treeTint(T.v[i] / 255), k * 3);
+        if (!bush) this.col.addPost(T.x[i], T.z[i], -T.y[i], r * T.s[i], h * 0.7);
       });
-      jobs.push(this.field(this.forest, `tree_${t}`, m, { d0: this.q.tree0, d1: this.q.tree1, cls: 'tree', wind: 'leaf', shadow: true, far: false }, c).then((f) => { f.o.d0 = this.q.tree0; f.o.d1 = this.q.tree1; }));
+      jobs.push(this.field(this.forest, id, m, { d0: this.q.tree0, d1: this.q.tree1, cls: 'tree', wind: 'tree', shadow: true, exact: true, shadowR: this.q.shadowRadius }, c));
     }
     for (let t = 0; t < 3; t++) {
       const ix: number[] = [];
@@ -122,8 +121,9 @@ export class Props {
     }
     jobs.push(this.field(this.crown, 'spray', Float32Array.from(S), { d0: 45, d1: 420, cls: 'spray', wind: 'leaf' }, Float32Array.from(SC)));
     jobs.push(this.field(this.crown, 'ivy', Float32Array.from(I), { d0: 50, d1: 220, cls: 'ivy', wind: 'hang' }, Float32Array.from(IC)));
-    const C = this.w.crown, m = new Float32Array(C.length * 16), c = new Float32Array(C.length * 3);
-    C.forEach(([x, y, z, s, yaw, t], i) => { writeMatrix(m, i, x, y, z, yaw, 0, s, s, s * 0.8); const v = (hash2(i, 5) % 100) / 100; c.set([t * (0.84 + v * 0.26), t, t * (0.7 + v * 0.12)], i * 3); });
+    // preset rendah: separuh gumpalan, masing-masing lebih besar
+    const low = this.q.preset === 'low', C = this.w.crown.filter((_, i) => !low || i % 2 === 0), big = low ? 1.28 : 1, m = new Float32Array(C.length * 16), c = new Float32Array(C.length * 3);
+    C.forEach(([x, y, z, s, yaw, t], i) => { writeMatrix(m, i, x, y, z, yaw, 0, s * big, s * big, s * 0.8 * big); const v = (hash2(i, 5) % 100) / 100; c.set([t * (0.84 + v * 0.26), t, t * (0.7 + v * 0.12)], i * 3); });
     jobs.push(this.field(this.crown, 'puff', m, { d0: this.q.preset === 'low' ? 1 : 230, d1: 1e5, cls: 'puff', far: true, lodStep: 14 }, c));
   }
 

@@ -18,6 +18,14 @@ Semua gambar diambil langsung dari permainan.
 | **Dalam guild** | **Papan petualang** |
 | ![Ruang dalam guild](docs/img/12-guild-dalam.webp) | ![Papan berisi kemajuan penjelajahan](docs/img/24-papan-guild.webp) |
 
+### Hutan dan padang
+
+| Padang rumput | Hutan pinus |
+| --- | --- |
+| ![Rumput di bawah maple](docs/img/13-padang.webp) | ![Hutan pinus](docs/img/14-hutan-pinus.webp) |
+| **Jalan Utama** | |
+| ![Jalan di tepi hutan](docs/img/15-jalan-hutan.webp) | |
+
 ### Kerajaan Elf
 
 | Yggdrasil dari 4 km | Pasar Akar |

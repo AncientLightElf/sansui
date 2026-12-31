@@ -65,7 +65,7 @@ export class Materials {
       slot('aoMap', `${d.set}_orm`);
       if (this.q.normalMaps) slot('normalMap', `${d.set}_n`);
     } else if (d.normal && this.q.normalMaps) slot('normalMap', d.normal);
-    if (d.alpha) { m.alphaTest = d.alpha; }
+    if (d.alpha) { m.alphaTest = d.alpha; m.alphaToCoverage = !!d.foliage && this.q.msaa > 0; }
     if (d.emissive) { m.emissive = new Color(...(d.emissive as [number, number, number])); m.emissiveIntensity = d.emit ?? 1; }
     if (d.emissiveMap) slot('emissiveMap', d.emissiveMap);
     if (d.moss) {

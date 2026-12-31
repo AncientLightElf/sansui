@@ -1,6 +1,6 @@
 # Aset dan lisensi
 
-Semua geometri dunia dibuat prosedural dengan Blender (`tools/blender/`), kecuali batu pindaian. GLB memakai kompresi meshopt dan merujuk tekstur bersama di `public/assets/textures/`.
+Semua geometri dunia dibuat prosedural dengan Blender (`tools/blender/`), kecuali batu pindaian dan pohon. Pohon dibuat `tools/trees/build.mjs` dari ez-tree. GLB memakai kompresi meshopt dan merujuk tekstur bersama di `public/assets/textures/`.
 
 | Sumber | Dipakai untuk | Lisensi |
 | --- | --- | --- |
@@ -8,7 +8,8 @@ Semua geometri dunia dibuat prosedural dengan Blender (`tools/blender/`), kecual
 | Poly Haven, kloofendal_48d puresky | Langit dan cahaya lingkungan | CC0 |
 | rubberduck | Batu berlumut | CC0 |
 | LOLIPOP (@lolipop_1707) | Tekstur semak dan rumput, dipotong ke atlas | CC BY 4.0 |
-| Daniel Greenheck, @dgreenheck/ez-tree 1.1.0 | Tekstur daun dan kulit pohon | MIT |
+| Daniel Greenheck, @dgreenheck/ez-tree 1.1.0 | Generator 16 varian pohon dan 2 semak; tekstur daun oak, ash, dan jarum | MIT |
+| TextureCan 588 (lewat ez-tree) | Kulit pinus | CC0 |
 | Rohan Karim, sketchfab.com/rohankarim | Karakter "Blindfolded Android Swordswoman - Image to STL" | CC BY 4.0 |
 | Marcellus, Alegreya Sans | Huruf | SIL OFL |
 
@@ -18,7 +19,7 @@ Menambah karakter: taruh GLB di `public/assets/character/`, tambah entri di `src
 
 ## Membangun ulang
 
-`PY=<python dengan bpy> SRC=<folder paket npm sumber> tools/build_assets.sh`, `python tools/world/gen_world.py`, `python tools/world/gen_map.py`, `node tools/pipeline/pack.mjs`.
+`PY=<python dengan bpy> SRC=<folder paket npm sumber> tools/build_assets.sh`, `node tools/trees/build.mjs`, `python tools/world/gen_world.py`, `python tools/world/gen_map.py`, `node tools/pipeline/pack.mjs`. Tekstur saja: `build_textures.py <SRC> foliage turf pinebark`. Daun maple dan tekstur rumput rapat (`turf`) digambar oleh skrip itu.
 
 ## Daftar model
 
@@ -129,11 +130,24 @@ Segitiga per LOD, ukuran berkas, dan jumlah penempatan.
 | tingkat-dahan-800-b3 | 4308 | 896 | 648 | 66 | 1 |
 | tingkat-dahan-800-b4 | 4684 | 968 | 696 | 71 | 1 |
 | tingkat-dahan-800-b5 | 4036 | 840 | 616 | 62 | 1 |
-| tree_0 | 2430 | 520 |  | 59 | 1 |
-| tree_1 | 2751 | 574 |  | 64 | 1 |
-| tree_2 | 1985 | 414 |  | 48 | 1 |
-| tree_3 | 516 | 108 |  | 20 | 1 |
-| tree_4 | 4904 | 1224 |  | 117 | 1 |
+| tree_pine_0 | 4984 | 640 |  | 142 | 506 |
+| tree_pine_1 | 4336 | 564 |  | 124 | 467 |
+| tree_pine_2 | 4984 | 640 |  | 142 | 411 |
+| tree_fir_0 | 5880 | 804 |  | 178 | 373 |
+| tree_fir_1 | 6488 | 870 |  | 196 | 344 |
+| tree_fir_2 | 5120 | 702 |  | 156 | 485 |
+| tree_oak_0 | 6224 | 1606 |  | 215 | 1626 |
+| tree_oak_1 | 6956 | 1816 |  | 241 | 1550 |
+| tree_oak_2 | 6224 | 1606 |  | 215 | 1920 |
+| tree_ash_0 | 5638 | 1428 |  | 189 | 1352 |
+| tree_ash_1 | 5638 | 1428 |  | 190 | 1632 |
+| tree_maple_0 | 6182 | 1570 |  | 211 | 487 |
+| tree_maple_1 | 6834 | 1788 |  | 234 | 479 |
+| tree_maple_2 | 6164 | 1570 |  | 210 | 492 |
+| tree_giant_0 | 11912 | 2960 |  | 364 | 154 |
+| tree_giant_1 | 11912 | 2960 |  | 364 | 156 |
+| tree_bush_0 | 2502 | 856 |  | 100 | 5207 |
+| tree_bush_1 | 1070 | 326 |  | 41 | 5187 |
 | watch_hut | 3740 | 1956 | 104 | 125 | 1 |
 | watchtower | 4300 | 2516 | 104 | 149 | 4 |
 | wisteria | 88 | 32 |  | 8 | 1 |

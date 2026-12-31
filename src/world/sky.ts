@@ -1,31 +1,39 @@
-import { BackSide, Color, DirectionalLight, Group, InstancedBufferAttribute, InstancedBufferGeometry, Float32BufferAttribute, Mesh, PMREMGenerator, Scene, ShaderMaterial, SphereGeometry, Sphere, Texture, Vector3, type WebGLRenderer } from 'three';
+import { BackSide, Color, Group, InstancedBufferAttribute, InstancedBufferGeometry, Float32BufferAttribute, Mesh, PMREMGenerator, Scene, ShaderMaterial, SphereGeometry, Sphere, Texture, Vector3, type WebGLRenderer } from 'three';
+import { SunLight } from 'three/addons/lights/SunLight.js';
 import type { Materials } from './materials';
 import type { Quality } from '../quality/quality';
 import { shared } from './shading';
 import { mulberry } from '../core/math';
 
-export const SUN_AZ = (222 * Math.PI) / 180, SUN_EL = (47 * Math.PI) / 180;
+export const SUN_AZ = (222 * Math.PI) / 180, SUN_EL = (31 * Math.PI) / 180;
+/** Elevasi matahari pada foto langit; tekstur diregangkan supaya cakramnya jatuh di SUN_EL. */
+const SKY_EL = 47;
 export const sunDir = new Vector3(Math.cos(SUN_AZ) * Math.cos(SUN_EL), Math.sin(SUN_EL), -Math.sin(SUN_AZ) * Math.cos(SUN_EL));
 
 export class Sky {
   readonly group = new Group();
-  readonly sun = new DirectionalLight(new Color(1.0, 0.89, 0.73), 5.0);
+  readonly sun = new SunLight(new Color(1.0, 0.81, 0.57), 6.8);
   readonly sunColor = new Color();
-  readonly ambientColor = new Color(0.62, 0.78, 0.86);
+  readonly ambientColor = new Color(0.58, 0.76, 1.0);
   private dome!: Mesh;
   private clouds: Mesh | null = null;
-  private readonly snap = new Vector3();
+  private frame = 0;
 
   constructor(private q: Quality) {
     this.sunColor.copy(this.sun.color).multiplyScalar(this.sun.intensity);
     shared.uSunDir.value.copy(sunDir);
-    const s = this.sun.shadow, r = q.shadowRadius;
+    this.sun.position.copy(sunDir);
     this.sun.castShadow = true;
+    // dua cascade bawaan three; shadowRadius = jarak pandang bayangan terjauh
+    const s = this.sun.shadow;
     s.mapSize.set(q.shadowSize, q.shadowSize);
-    Object.assign(s.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: 420 });
-    s.bias = -0.0004;
-    s.normalBias = 0.12;
-    this.group.add(this.sun, this.sun.target);
+    s.camera.near = 1;
+    s.camera.far = q.shadowRadius;
+    s.bias = -0.0006;
+    s.normalBias = 0.09;
+    s.radius = 1.6;
+    s.autoUpdate = q.shadowEvery < 2;
+    this.group.add(this.sun);
   }
 
   async init(lib: Materials, renderer: WebGLRenderer, scene: Scene) {
@@ -35,9 +43,9 @@ export class Sky {
       uniforms: { t: { value: tex }, uSun: { value: sunDir }, uAz: { value: SUN_AZ }, uFogCol: shared.uFogCol, uFogSun: shared.uFogSun, uGround: { value: 0 } },
       vertexShader: 'varying vec3 vD; void main(){ vD=position; vec4 p=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.); gl_Position=p.xyww; }',
       fragmentShader: `uniform sampler2D t; uniform vec3 uSun, uFogCol, uFogSun; uniform float uAz, uGround; varying vec3 vD;
-void main(){ vec3 d=normalize(vD); float el=asin(clamp(d.y,-1.,1.))*57.29578; float az=atan(-d.z,d.x); vec2 uv=vec2(fract(.5-(az-uAz)/6.2831853),clamp((el+8.4)/98.4,.004,.996));
- vec3 c=textureGrad(t,uv,vec2(.0006),vec2(.0006)).rgb; c=pow(c,vec3(.86))*1.35*vec3(1.02,1.,.96); float m=max(dot(d,uSun),0.); vec3 hz=mix(uFogCol,uFogSun,pow(m,6.)*.62); c=mix(c,hz,smoothstep(17.,-1.,el)*.94);
- c+=vec3(1.,.82,.55)*(pow(m,900.)*9.+pow(m,40.)*.30+pow(m,7.)*.10); if(uGround>.5) c=mix(c,vec3(.055,.080,.034),smoothstep(.02,-.12,d.y));
+void main(){ vec3 d=normalize(vD); float el=asin(clamp(d.y,-1.,1.))*57.29578; float az=atan(-d.z,d.x); float s0=asin(uSun.y)*57.29578; el=el<s0?(el>0.?el*${SKY_EL}./s0:el):${SKY_EL}.+(el-s0)*(90.-${SKY_EL}.)/(90.-s0); vec2 uv=vec2(fract(.5-(az-uAz)/6.2831853),clamp((el+8.4)/98.4,.004,.996));
+ vec3 c=textureGrad(t,uv,vec2(.0006),vec2(.0006)).rgb; c=pow(c,vec3(.86))*1.35*vec3(1.02,1.,.96); c+=vec3(.035,.115,.20)*(1.-smoothstep(.1,.75,dot(c,vec3(.3,.6,.1)))); float m=max(dot(d,uSun),0.); vec3 hz=mix(uFogCol,uFogSun,pow(m,6.)*.62); c=mix(c,hz,smoothstep(26.,-1.,el)*.94);
+ c+=vec3(1.,.76,.45)*(pow(m,900.)*9.+pow(m,40.)*.34+pow(m,6.)*.16); if(uGround>.5) c=mix(c,vec3(.055,.080,.034),smoothstep(.02,-.12,d.y));
  gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
@@ -78,13 +86,9 @@ void main(){ vec3 d=normalize(vD); float el=asin(clamp(d.y,-1.,1.))*57.29578; fl
     return m;
   }
 
-  update(cam: Vector3, focus: Vector3, far: number) {
+  update(cam: Vector3, far: number) {
     this.dome.position.copy(cam);
     this.dome.scale.setScalar(far * 0.0095);
-    // Bayangan digeser per texel agar tepinya tidak berkedip saat berjalan.
-    const t = (this.q.shadowRadius * 2) / this.q.shadowSize * 8;
-    this.snap.set(Math.round(focus.x / t) * t, Math.round(focus.y / t) * t, Math.round(focus.z / t) * t);
-    this.sun.target.position.copy(this.snap);
-    this.sun.position.copy(this.snap).addScaledVector(sunDir, 220);
+    if (++this.frame % this.q.shadowEvery === 0) this.sun.shadow.needsUpdate = true;
   }
 }

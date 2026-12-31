@@ -45,6 +45,48 @@ def j_soil(): ph('brown_mud_leaves_01', 1024, 'soil', g=dict(gain=1.12, tint=(1.
 def j_forest(): ph('forrest_ground_01', 1024, 'forest', g=dict(gain=.72, tint=(.92, 1.0, .72), sat=1.25))
 def j_litter(): ph('leafy_grass', 1024, 'litter', g=dict(gain=.62, tint=(1.05, .92, .72), sat=1.05))
 def j_rockf(): ph('rock_face_03', 1024, 'rock', g=dict(gain=.95, tint=(.9, 1.0, 1.12), sat=.38))
+def j_turf():
+    """Rumput rapat dilihat dari atas: helai digambar berlapis, yang paling atas paling terang. Albedo netral; warnanya diberikan shader."""
+    from PIL import ImageDraw
+    r = np.random.default_rng(77); n = 1024; k = 2; W = n * k; H_ = Image.new('F', (W, W), 0.); C = Image.new('F', (W, W), .16); dh, dc = ImageDraw.Draw(H_), ImageDraw.Draw(C); N_ = 15000; wl = tile_noise(64, 24, 5, 2)
+    for i in range(N_):
+        q = i / N_; x, y = r.uniform(0, W, 2); a = wl[int(y * 64 / W) % 64, int(x * 64 / W) % 64] * .9 + r.normal(0, .95); L = r.uniform(46, 120) * k; w = r.uniform(3.2, 6.4) * k; bend = r.normal(0, .55); P = []; px, py, th = x, y, a
+        for j in range(6): t = j / 5; ww = w * (1 - t ** 1.6) / 2 + .2; P.append((px, py, ww, th, t)); px += math.cos(th) * L / 5; py += math.sin(th) * L / 5; th += bend / 5
+        lum = (.22 + .5 * q) * r.uniform(.78, 1.22)
+        for j in range(5):
+            (x0, y0, w0, a0, t0), (x1, y1, w1, a1, t1) = P[j], P[j + 1]; t = (t0 + t1) / 2; poly = [(x0 - math.sin(a0) * w0, y0 + math.cos(a0) * w0), (x0 + math.sin(a0) * w0, y0 - math.cos(a0) * w0), (x1 + math.sin(a1) * w1, y1 - math.cos(a1) * w1), (x1 - math.sin(a1) * w1, y1 + math.cos(a1) * w1)]
+            for ox in (-W, 0, W):
+                for oy in (-W, 0, W):
+                    if -200 < x + ox < W + 200 and -200 < y + oy < W + 200: pp = [(u + ox, v + oy) for u, v in poly]; dc.polygon(pp, fill=lum * (.45 + .75 * t)); dh.polygon(pp, fill=q * .7 + .3 * t)
+    h = np.asarray(H_.resize((n, n), Image.LANCZOS)); c = np.asarray(C.resize((n, n), Image.LANCZOS)); c = np.clip(c / c.mean() * .5, 0, 1)
+    save('turf_c', np.repeat(c[..., None], 3, 2)); save('turf_n', nrm(h, 5.), 88); save('turf_orm', np.stack([np.clip(.35 + h * .8, 0, 1), np.full_like(h, .9), h], -1), 82)
+def maple_sprig(n):
+    """Ranting maple digambar sendiri: daun menjari lima cuping dengan tulang daun, urutan belakang ke depan."""
+    r = np.random.default_rng(12); W = n * 2; im = Image.new('RGBA', (W, W), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    half = [(0, 0), (.10, .02), (.34, -.10), (.30, .04), (.44, .10), (.36, .17), (.40, .27), (.27, .27), (.52, .52), (.44, .53), (.47, .64), (.35, .60), (.30, .67), (.17, .52), (.20, .74), (.12, .73), (.11, .86), (.05, .84), (0, 1.0)]
+    pts = np.array(half + [(-x, y) for x, y in half[-2:0:-1]]); twig = lambda t: (W * (.5 + .035 * math.sin(t * 4)), W * (1 - t * .80)); twc = (92, 66, 44, 255)
+    for i in range(24): d.line([twig(i / 24), twig((i + 1) / 24)], fill=twc, width=int(W * (.011 - .008 * i / 24)) + 2)
+    L = [(t, s) for t in (.20, .34, .48, .62, .76, .90) for s in (-1, 1)] + [(1.0, 0)]
+    for t, s in sorted(L, key=lambda q: r.random()):
+        bx, by = twig(min(t, 1)); ang = (math.pi / 2 - s * (1.0 - .35 * t) + r.normal(0, .14)); pet = W * (.10 - .05 * t) * (1 if s else .3); lx, ly = bx + math.cos(ang) * pet, by - math.sin(ang) * pet; d.line([(bx, by), (lx, ly)], fill=(128, 84, 52, 255), width=max(3, W // 420))
+        sz = W * r.uniform(.205, .255) * (1.06 - .22 * t); a2 = ang + s * r.uniform(-.1, .35) - math.pi / 2; fs = r.uniform(.72, 1.); ca, sa = math.cos(a2), math.sin(a2); T = lambda q: (lx + (q[0] * fs * ca - q[1] * sa) * sz, ly - (q[0] * fs * sa + q[1] * ca) * sz)
+        b = r.uniform(.78, 1.12); c0 = np.array([104, 126, 46]) * b * [1 + r.normal(0, .05), 1, 1]; d.polygon([T(q) for q in pts], fill=(*c0.astype(int), 255)); m = pts[pts[:, 0] >= 0]; d.polygon([T(q) for q in m], fill=(*(c0 * .86).astype(int), 255))
+        for tip in [(0, 1.0), (.52, .52), (-.52, .52), (.34, -.10), (-.34, -.10)]:
+            d.line([T((0, .02)), T((tip[0] * .93, tip[1] * .93))], fill=(*np.minimum(c0 * 1.36, 255).astype(int), 255), width=max(2, W // 620))
+            for f in (.35, .55, .75):
+                px, py = tip[0] * f, tip[1] * f + .02 * (1 - f); q = math.atan2(tip[1], tip[0])
+                for sg in (-.65, .65): d.line([T((px, py)), T((px + math.cos(q + sg) * .13 * (1.1 - f), py + math.sin(q + sg) * .13 * (1.1 - f)))], fill=(*np.minimum(c0 * 1.18, 255).astype(int), 255), width=max(1, W // 1000))
+    return np.asarray(im.resize((n, n), Image.LANCZOS), np.float32) / 255
+def j_foliage():
+    """Atlas daun 2x2: oak, ash / maple, jarum. Warna diseragamkan ke hijau zaitun, piksel tepi diperluas agar mip tidak berpinggiran putih."""
+    n = 1024; C = np.zeros((2 * n, 2 * n, 4), np.float32); Nn = np.zeros((2 * n, 2 * n, 3), np.float32)
+    src = lambda f: np.asarray(Image.open(f'{Z}leaves/{f}_color.png').convert('RGBA').resize((n, n), Image.LANCZOS), np.float32) / 255
+    for (cx, cy), a, tgt, sat in [((0, 0), src('oak'), (.345, .420, .190), .62), ((1, 0), src('ash'), (.325, .415, .195), .62), ((0, 1), maple_sprig(n), (.420, .455, .190), .9), ((1, 1), src('pine'), (.290, .365, .190), .55)]:
+        rgb, al = a[..., :3].copy(), a[..., 3].copy(); al[:3] = al[:, :3] = al[:, -3:] = 0; solid = al > .75; ix = distance_transform_edt(~solid, return_distances=False, return_indices=True); rgb = rgb[ix[0], ix[1]]
+        l = rgb @ np.array([.3, .59, .11], np.float32); rgb = l[..., None] + (rgb - l[..., None]) * sat; rgb *= np.array(tgt) / rgb[solid].mean(0); l = gaussian_filter(l, 1.2); h = l * .8 + gaussian_filter(solid.astype(np.float32), 5) * .5
+        s_ = np.s_[cy * n:(cy + 1) * n, cx * n:(cx + 1) * n]; C[s_] = np.dstack([rgb, al]); Nn[s_] = nrm(h, 5.5)
+    Image.fromarray((np.clip(C, 0, 1) * 255 + .5).astype(np.uint8)).save(f'{OUT}/foliage_c.webp', quality=84, method=5, exact=True, alpha_quality=88); save('foliage_n', np.asarray(Image.fromarray((np.clip(Nn, 0, 1) * 255).astype(np.uint8)).resize((n, n), Image.LANCZOS), np.float32) / 255, 84)
+def j_pinebark(): b = Z + 'bark/pine_'; pbr('pinebark', 1024, b + 'color_1k.jpg', b + 'normal_1k.jpg', b + 'roughness_1k.jpg', b + 'ao_1k.jpg', None, g=dict(gain=1.25, tint=(1.0, .98, .95), sat=.72))
 def j_mrock(): ph('mossy_rock', 1024, 'mossrock', g=dict(gain=.82, sat=1.05))
 def j_wood(): ac('Wood048', 1024, 'wood', g=dict(gain=.66, tint=(1.0, .82, .62), sat=.95))
 def j_wood2(): b = E + 'Wood027_2K-JPG/Wood027_2K_'; pbr('darkwood', 1024, b + 'Color.jpg', b + 'Normal.jpg', b + 'Roughness.jpg', flip=True, g=dict(gain=1.35, sat=.8))

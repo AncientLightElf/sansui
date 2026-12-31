@@ -18,6 +18,6 @@
 
 Tingkat batang: Dahan Embun +280, Aula Kelahiran +410, Dahan Senandung +530, Dahan Awan +800, Dahan Mahkota +1.040. Dua jalur spiral (lereng 0,20) dan dua lift menghubungkan semuanya. Sungai turun dari +168 m di timur laut ke +55 m di selatan.
 
-Sumber angka: `src/data/layout.json`. `tools/world/gen_world.py` menurunkannya menjadi `public/world/`: `world.json` (jalur, sungai, dahan, rumah), `placements.json` (manifest posisi modul: `x, y, z, yaw, pitch, sx, sy, sz` per zona), medan, dan sebaran pohon. Ubah layout, jalankan ulang skrip, lalu `gen_map.py` untuk peta.
+Sumber angka: `src/data/layout.json`. `tools/world/gen_world.py` menurunkannya menjadi `public/world/`: `world.json` (jalur, sungai, dahan, rumah), `placements.json` (manifest posisi modul: `x, y, z, yaw, pitch, sx, sy, sz` per zona), medan, sebaran pohon, dan `lawn.webp` (kerapatan rumput per meter: nol di jalan, tebing, tepi air, bangunan, dan bawah hutan lebat). Hutan berkelompok mengikuti noise dengan padang di antaranya; pinus dan fir di tempat tinggi dan curam, maple bergerombol, semak di tepi hutan. Ubah layout, jalankan ulang skrip, lalu `gen_map.py` untuk peta.
 
 ![Peta](img/00-peta.webp)
